@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+    <h1>{{ titre }}</h1>
+    <p>{{ films|length }} films au catalogue</p>
+    <ul>
+        {% for film in films %}
+            <li>
+                <a href="{{ path('film_show', {id: film.id}) }}">{{ film.titre }}</a> - ({{ film.annee }}) - {{ film.genre }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

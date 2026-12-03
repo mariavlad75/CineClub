@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ film.titre }}{% endblock %}
+
+{% block body %}
+<h1>{{ film.titre }}</h1>
+
+<ul>
+   <li>Année : {{ film.annee }}</li>
+        <li>Réalisateur/Réalisatrice : {{ film.realisateur }}</li>
+        <li>Genre : {{ film.genre|capitalize }}</li>
+        <li>Note du club : {{ film.note }}/10</li>
+</ul>
+</p><a href="{{ path('film_index') }}">Retour à la liste des films</a></p>
+
+{%  endblock %}
+
