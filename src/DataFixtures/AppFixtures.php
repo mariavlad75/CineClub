@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Evenement;
 use App\Entity\Film;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -11,22 +12,27 @@ class AppFixtures extends Fixture
     
     public function load(ObjectManager $manager): void
     {
+        $faker = \Faker\Factory::create('fr_FR');
+
+    // Création des films
         $films = [
         ['id' => 1, 'titre' => 'Le Voyage de Chihiro', 'annee' => 2001, 'realisateur' => 'Hayao Miyazaki', 'genre' => 'animation', 'note' => 9],
         ['id' => 2, 'titre' => 'Parasite', 'annee' => 2019, 'realisateur' => 'Bong Joon-ho', 'genre' => 'thriller', 'note' => 9],
-        ['id' => 3, 'titre' => 'Interstellar', 'annee' => 2014, 'realisateur' => 'Christopher Nolan', 'genre' => 'science-fiction', 'note' => 8],
-        ['id' => 4, 'titre' => 'Le Bon, la Brute et le Truand', 'annee' => 1966, 'realisateur' => 'Sergio Leone', 'genre' => 'western', 'note' => 8],
-        ['id' => 5, 'titre' => 'La Haine', 'annee' => 1995, 'realisateur' => 'Mathieu Kassovitz', 'genre' => 'drame', 'note' => 9],
+        ['id' => 3, 'titre' => 'Interstellar', 'annee' => 2014, 'realisateur' => 'Christopher Nolan', 'genre' => 'science-fiction', 'note' => 8, 'duree' => 169],
+        ['id' => 4, 'titre' => 'Le Bon, la Brute et le Truand', 'annee' => 1966, 'realisateur' => 'Sergio Leone', 'genre' => 'western', 'note' => 8, 'duree' => 161],
+        ['id' => 5, 'titre' => 'La Haine', 'annee' => 1995, 'realisateur' => 'Mathieu Kassovitz', 'genre' => 'drame', 'note' => 9, 'duree' => 118],
         ['id' => 6, 'titre' => 'Blade Runner', 'annee' => 1982, 'realisateur' => 'Ridley Scott', 'genre' => 'science-fiction', 'note' => 7],
         ['id' => 7, 'titre' => 'Le Parrain', 'annee' => 1972, 'realisateur' => 'Francis Ford Coppola', 'genre' => 'policier', 'note' => 10],
-        ['id' => 8, 'titre' => 'Pulp Fiction', 'annee' => 1994, 'realisateur' => 'Quentin Tarantino', 'genre' => 'policier', 'note' => 9],
+        ['id' => 8, 'titre' => 'Pulp Fiction', 'annee' => 1994, 'realisateur' => 'Quentin Tarantino', 'genre' => 'policier', 'note' => 9, 'duree' => 154],
         ['id' => 9, 'titre' => 'Amélie Poulain', 'annee' => 2001, 'realisateur' => 'Jean-Pierre Jeunet', 'genre' => 'comédie', 'note' => 8],
         ['id' => 10, 'titre' => 'Inception', 'annee' => 2010, 'realisateur' => 'Christopher Nolan', 'genre' => 'science-fiction', 'note' => 9],
-        ['id' => 11, 'titre' => 'Titanic', 'annee' => 1997, 'realisateur' => 'James Cameron', 'genre' => 'drame', 'note' => 8],
-        ['id' => 12, 'titre' => 'Les Évadés', 'annee' => 1994, 'realisateur' => 'Frank Darabont', 'genre' => 'drame', 'note' => 9],
+        ['id' => 11, 'titre' => 'Titanic', 'annee' => 1997, 'realisateur' => 'James Cameron', 'genre' => 'drame', 'note' => 8, 'synopsis' => 'Une romance tragique à bord du célèbre bateau connu pour son naufrage.', 'duree' => 194],
+        ['id' => 12, 'titre' => 'Les Évadés', 'annee' => 1994, 'realisateur' => 'Frank Darabont', 'genre' => 'drame', 'note' => 9, 'duree' => 169]
     ];
-
+ 
     
+        $filmsCrees = [];
+
         foreach ($films as $film) {
             $newFilm = new Film();
             $newFilm->setTitre($film['titre']);
@@ -34,9 +40,62 @@ class AppFixtures extends Fixture
             $newFilm->setRealisateur($film['realisateur']);
             $newFilm->setGenre($film['genre']);
             $newFilm->setNote($film['note']);
-            $manager->persist($newFilm);   
+            $newFilm->setSynopsis($film['synopsis'] ?? null);
+            $newFilm->setDuree($film['duree'] ?? null);
+            $manager->persist($newFilm);  
+            $filmsCrees[$film['titre']] = $newFilm;
         }
 
-        $manager->flush();              
+// Création de 50 films aléatoires
+for ($i = 0; $i < 50; $i++) {
+    $film = new Film();
+
+    $film->setTitre(rtrim($faker->sentence(3), '.'));
+    $film->setAnnee($faker->numberBetween(1950, 2026));
+    $film->setRealisateur($faker->name());
+
+    $film->setGenre($faker->randomElement([
+        'animation',
+        'thriller',
+        'science-fiction',
+        'western',
+        'drame',
+        'policier',
+        'comédie'
+    ]));
+
+    $film->setNote($faker->numberBetween(1, 10));
+    $film->setSynopsis($faker->text(200));
+    $film->setDuree($faker->numberBetween(70, 210));
+
+    $manager->persist($film);
+}
+
+
+        // Création des evénements
+ $evenements = [
+    ['titre' => 'Anniversaire Interstelar', 'dateEvenement' => '2026-11-07 20:00', 'lieu' => 'Salle Lux', 'description' => 'Projection du film Interstelar', 'placesMax' => 100, 'film' => 'Interstellar'],
+    ['titre' => 'Soirée Titanic', 'dateEvenement' => '2026-11-14 19:30', 'lieu' => 'Salle Lumière', 'description' => null, 'placesMax' => 35, 'film' => 'Titanic'],
+    ['titre' => 'Soirée science-fiction', 'dateEvenement' => '2026-12-18 20:30', 'lieu' => 'Salle Cinéma', 'description' => 'Projection de plusieurs films de science-fiction', 'placesMax' => 50],
+    ['titre' => 'Soirée Western', 'dateEvenement' => '2027-01-22 21:00', 'lieu' => 'Salle Western', 'description' => 'Connaitre le meilleur des westerns', 'placesMax' => 40, 'film' => 'Le Bon, la Brute et le Truand'],
+    ['titre' => 'Soirée Pixar', 'dateEvenement' => ' 2027-02-12 18:30', 'lieu' => 'Salle Méliès', 'description' => 'Une soirée en famille autour des films d\'animation,', 'placesMax' => 60]
+];
+
+foreach ($evenements as $evenementData) {
+    $evenement = new Evenement();
+    $evenement->setTitre($evenementData['titre']);
+    $evenement->setDateEvenement(new \DateTimeImmutable(trim($evenementData['dateEvenement'])));
+    $evenement->setLieu($evenementData['lieu']);
+    $evenement->setDescription($evenementData['description']);
+    $evenement->setPlacesMax($evenementData['placesMax']);
+
+    if (isset($evenementData['film'])) {
+        $evenement->setFilm($filmsCrees[$evenementData['film']]);
+    }
+
+    $manager->persist($evenement);
+}
+
+$manager->flush();
     }
 }

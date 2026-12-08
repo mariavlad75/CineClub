@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\FilmRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: FilmRepository::class)]
@@ -28,8 +29,11 @@ class Film
     #[ORM\Column]
     private ?int $note = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $yes = null;
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $synopsis = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $duree = null;
 
     public function getId(): ?int
     {
@@ -96,14 +100,26 @@ class Film
         return $this;
     }
 
-    public function getYes(): ?string
+    public function getSynopsis(): ?string
     {
-        return $this->yes;
+        return $this->synopsis;
     }
 
-    public function setYes(string $yes): static
+    public function setSynopsis(?string $synopsis): static
     {
-        $this->yes = $yes;
+        $this->synopsis = $synopsis;
+
+        return $this;
+    }
+
+    public function getDuree(): ?int
+    {
+        return $this->duree;
+    }
+
+    public function setDuree(?int $duree): static
+    {
+        $this->duree = $duree;
 
         return $this;
     }

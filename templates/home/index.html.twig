@@ -1,7 +1,43 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeCosymntroller!{% endblock %}
+{% block title %}Accueil{% endblock %}
 
 {% block body %}
-    <h1>Coucou</h1>
+    <h1>Bienvenue au CineClub</h1>
+
+    <p>Le club compte {{ nbFilms }} films</p>
+
+    <h2>Top 3 des films</h2>
+    <ol>
+        {% for film in top %}
+            <li>
+                <a href="{{ path('film_show', {id: film.id}) }}">{{ film.titre }}</a>
+                - note : {{ film.note }}
+            </li>
+        {% endfor %}
+    </ol>
+
+    <h2>Derniers films ajoutés</h2>
+    <ul>
+        {% for film in derniers %}
+            <li><a href="{{ path('film_show', {id: film.id}) }}">{{ film.titre }}</a> ({{ film.annee }})</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Prochaine soirée</h2>
+
+{% if prochaineSoiree %}
+    <p>
+        <a href="{{ path('evenement_show', {id: prochaineSoiree.id}) }}">
+            {{ prochaineSoiree.titre }}
+        </a>
+    </p>
+
+    <p>
+        {{ prochaineSoiree.dateEvenement|date('d/m/Y à H\\hi') }}
+        · {{ prochaineSoiree.lieu }}
+    </p>
+{% else %}
+    <p>Aucune soirée à venir pour le moment.</p>
+{% endif %}
 {% endblock %}

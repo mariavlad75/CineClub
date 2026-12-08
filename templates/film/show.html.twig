@@ -5,12 +5,20 @@
 <h1>{{ film.titre }}</h1>
 
 <ul>
-   <li>Année : {{ film.annee }}</li>
-        <li>Réalisateur/Réalisatrice : {{ film.realisateur }}</li>
-        <li>Genre : {{ film.genre|capitalize }}</li>
-        <li>Note du club : {{ film.note }}/10</li>
+    <li>Année : {{ film.annee }}</li>
+    <li>Réalisateur/Réalisatrice : {{ film.realisateur }}</li>
+    <li>Genre : {{ film.genre|capitalize }}</li>
+    <li>Note du club : {{ film.note }}/10</li>
+    {% if film.duree is not null %}
+        <li>Durée : {{ film.duree // 60 }} h {{ '%02d'|format(film.duree % 60) }}</li>
+    {% endif %}
 </ul>
-</p><a href="{{ path('film_index') }}">Retour à la liste des films</a></p>
 
-{%  endblock %}
+{% if film.synopsis %}
+    <p>{{ film.synopsis|nl2br }}</p>
+{% else %}
+    <p>Pas encore de résumé.</p>
+{% endif %}
 
+<p><a href="{{ path('film_index') }}">Retour à la liste des films</a></p>
+{% endblock %}

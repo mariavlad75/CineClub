@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ evenement.titre }}{% endblock %}
+
+{% block body %}
+<h1>{{ evenement.titre }}</h1>
+<p>
+    {{ evenement.dateEvenement|date('d/m/Y') }} à {{ evenement.dateEvenement|date('H\\hi') }}
+    · {{ evenement.lieu }}
+</p>
+<p>{{ evenement.placesMax }} places</p>
+{% if evenement.description %}
+    <p>{{ evenement.description|nl2br }}</p>
+{% endif %}
+<p><a href="{{ path('evenement_index') }}">← Toutes les soirées</a></p>
+{% if evenement.film %}
+    <p>
+        Film projeté :
+        <a href="{{ path('film_show', {id: evenement.film.id}) }}">{{ evenement.film.titre }}</a>
+    </p>
+{% endif %}
+{% endblock %}

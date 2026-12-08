@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Soirées{% endblock %}
+
+{% block body %}
+<h1>Les soirées du club</h1>
+<ul>
+{% for evenement in evenements %}
+    <li>
+        <a href="{{ path('evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a>
+        : {{ evenement.dateEvenement|date('d/m/Y') }} à {{ evenement.dateEvenement|date('H\\hi') }}
+        ({{ evenement.lieu }})
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}
