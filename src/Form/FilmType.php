@@ -48,10 +48,7 @@ class FilmType extends AbstractType
                 'max' => 10,
                 ],
             ])
-            ->add('synopsis', TextType::class, [
-                'label' => 'Synopsis',
-                'attr' => ['placeholder' => 'Ex : Un film sur la vie dans les banlieues'],
-            ])
+          
             ->add('duree', IntegerType::class, [
                 'label' => 'Durée (minutes)',
                 'attr' => ['placeholder' => 'Ex : 106'],

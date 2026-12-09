@@ -40,6 +40,7 @@ final class FilmController extends AbstractController
         $em->persist($film);
         $em->flush();
 
+        $this->addFlash('success', 'Le film « ' .$film->getTitre().' « a été ajouté.');
         return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
     }
 

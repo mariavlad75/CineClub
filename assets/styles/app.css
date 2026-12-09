@@ -1,3 +1,4 @@
 body {
     background-color: skyblue;
+    .flash { background: #dcfce7; color: #14532d; padding: .75 rem 1rem; border-radius: 6px; }
 }
