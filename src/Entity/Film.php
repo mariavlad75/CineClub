@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\FilmRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: FilmRepository::class)]
 class Film
@@ -15,18 +16,29 @@ class Film
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
+    #[Assert\Length(min: 2, max: 255)]
     private ?string $titre = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: 'L\'année est obligatoire.')]
+    #[Assert\Range(min: 1895, max: 2027)]
     private ?int $annee = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le réalisateur est obligatoire.')]
     private ?string $realisateur = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\NotBlank(message: 'Le genre est obligatoire.')]
+    #[Assert\Choice(
+        ['Action', 'Comedie', 'Drame', 'Horreur', 'Science-Fiction'],
+    )]
     private ?string $genre = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: 'La note est obligatoire.')]
+    #[Assert\Range(min: 0, max: 10)]
     private ?int $note = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>{{ titre }}</h1>
+    <p><a href="{{ path('film_new') }}">+ Ajouter un film</a></p>
     <p>{{ films|length }} films au catalogue</p>
     <ul>
         {% for film in films %}

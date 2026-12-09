@@ -31,6 +31,7 @@
             <a href="{{ path('film_index') }}" class="{{ route starts with 'film_' ? 'active' : '' }}">Films</a>
             <a href="{{ path('evenement_index') }}" class="{{ route starts with 'evenement_' ? 'active' : '' }}">Soirées</a>
             <a href="{{ path('film_hasard') }}">Un film au hasard</a>
+            <a href="{{ path('film_new') }}">+ Ajouter un film</a>
         </nav>
 
         {% block body %}{% endblock %}
