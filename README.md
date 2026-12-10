@@ -82,18 +82,55 @@ Ensuite j'ai creer  trois controleurs, avec son template Twig avec la commande "
     - Dans la base j'ai 12 films
 
 
-    ******** 
-    Petit problème :
+    ##### 6. Modifier un film
 
-Les IDs des films commencent à 33 et vont jusqu'à 44.
+6.1 J'ai ajouté une option pour modifier les films existants.
+Dans "src/Controller/FilmController.php", j'ai ajouté la route "film_edit" et une méthode "edit()" pour pouvoir modifier un film.
 
-Ce problème est apparu après avoir exécuté plusieurs fois la commande suivante :
+6.2L'adresse pour l'utiliser est "/films/{id}/edit". Il faut remplacer "{id}" par le numéro du film. 
+Dans mon projet, les id commencent à partir de 105, par exemple "/films/105/edit".
 
-"php bin/console doctrine:fixtures:load"
+6.3 Comment fonctionne ma méthode edit() :
 
-???? Probleme à regler
+- elle cherche le film avec son numéro (id) ;
+- si le film n'existe pas, ça affiche une erreur ;
+- sinon, elle affiche le formulaire déjà rempli ;
+- quand je clique sur « Enregistrer », le film est modifié ;
+- puis je reviens sur la liste des films.
 
-Les id des films doivent commencer à partir de 1.
+6.4 J'ai créé un nouveau fichier "templates/film/edit.html.twig". C'est la page avec le formulaire de modification.
+
+Ce fichier contient :
+
+- le titre « Modifier » + le nom du film ;
+- le formulaire, affiché avec "form_start", "form_widget" et "form_end" ;
+- un bouton « Enregistrer les modifications ».
+
+###### 7.  Supprimer un film déjà créé dans la base
+
+7.1 J'ai ajouté une option pour supprimer les films existants.
+
+Dans "src/Controller/FilmController.php", j'ai ajouté la route "film_delete" et une méthode "delete()" pour pouvoir supprimer un film.
+
+7.2 Dans `templates/film/show.html.twig`, j'ai ajouté le bouton "Supprimer". Il contient un code secret caché (le jeton CSRF) et demande une confirmation avant de supprimer.
+
+7.3 Contrairement à la partie "Modifier un film", pour cette partie "Supprimer un film" j'ai ajouté methods: ['POST'] sur la route film_delete, pour qu'un film ne puisse être supprimé qu'avec le bouton "Supprimer" créé sur la page templates/film/show.html.twig. 
+Si on écrit "/films/105/supprimer" dans le navigateur, ça ne fait rien, et le code secret CSRF envoyé par le bouton prouve que la demande vient bien de ma page.
+
+*******
+Problèmes rencontrés
+Les films qui ont été ajoutés au hasard n'avaient pas le bouton "Supprimer".
+
+*******
+Solution
+Dans le fichier templates/film/show.html.twig, le bouton était encore à l'intérieur du {% else %}.
+Je n'avais pas fermé le "if".
+Après avoir mis {% endif %} juste après le else, tous les films ont le bouton "Supprimer".
+
+******
+Créer un seul formulaire pour deux pages
+
+
 
 
 
