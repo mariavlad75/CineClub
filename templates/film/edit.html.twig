@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ film.titre }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier {{ film.titre }}</h1>
+
+    // Le navigateur oblige à remplir les champs obligatoires avec le bon type (texte ou nombre).
+    // Pour désactiver cette validation, on peut ajouter l'attribut novalidate au formulaire
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button>Enregistrer les modifications</button>
+    
+    {{ form_end(form) }}
+{% endblock %}

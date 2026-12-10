@@ -32,7 +32,7 @@ class Film
     #[ORM\Column(length: 50)]
     #[Assert\NotBlank(message: 'Le genre est obligatoire.')]
     #[Assert\Choice(
-        ['Action', 'Comedie', 'Drame', 'Horreur', 'Science-Fiction'],
+        choices: ['Action', 'Comedie', 'Drame', 'Horreur', 'Science-Fiction'],
     )]
     private ?string $genre = null;
 

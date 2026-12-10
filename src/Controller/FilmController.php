@@ -2,8 +2,6 @@
 
 namespace App\Controller;
 
-
-
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -100,4 +98,32 @@ final class FilmController extends AbstractController
             'film' => $film,
         ]);
     }
+
+    // Formulaire pour éditer un film existent dans la base. 
+
+    #[Route('/films/{id}/edit', name: 'film_edit')]
+public function edit(int $id, Request $request, FilmRepository $repository, EntityManagerInterface $em) : Response
+{
+    $film = $repository->find($id);
+
+    if ($film === null) {
+        throw $this->createNotFoundException("Le film $id n'existe pas");
+    }
+
+        $form = $this->createForm(FilmType::class, $film);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted()) {
+            
+            $em->flush();
+
+            return $this->redirectToRoute('film_index');
+        }
+
+        return $this->render('film/edit.html.twig', [
+            'form' => $form,
+            'film' => $film
+        ]);
+    }
+
 }
