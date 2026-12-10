@@ -6,15 +6,9 @@
     <h1>Modifier {{ film.titre }}</h1>
 
 
-    {#Le navigateur oblige à remplir les champs obligatoires avec le bon type (texte ou nombre).#}
-    {#Pour désactiver cette validation, on peut ajouter l'attribut novalidate au formulaire#}
-    {{ form_start(form) }}
+    {# On utilise le formulaire partagé, avec le texte "Enregistrer" sur le bouton #}
+{{ include('film/_form.html.twig', {bouton: 'Enregistrer'}) }}
 
-
-    {# form_widget affiche tous les champs du formulaire FilmType #}
-        {{ form_widget(form) }}
-
-        <button>Enregistrer les modifications</button>
-    
-    {{ form_end(form) }}
+{# Le lien Annuler ramène à la fiche du film, sans rien modifier #}
+<p><a href="{{ path('film_show', {id: film.id}) }}">Annuler</a></p>
 {% endblock %}

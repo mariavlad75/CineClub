@@ -34,6 +34,11 @@
             <a href="{{ path('film_new') }}">+ Ajouter un film</a>
         </nav>
 
+
+{% for message in app.flashes('success') %}
+    <p {{ message }}</p>
+{% endfor %}
+
         {% block body %}
 {% for message in app.flashes('success') %}
     <div class="flash">{{ message }}</div>

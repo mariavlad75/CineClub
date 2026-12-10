@@ -48,7 +48,7 @@ final class FilmController extends AbstractController
         $em->flush();
 
         // On affiche un message de réussite et on redirige vers la page de détail du film.
-        $this->addFlash('success', 'Le film « ' .$film->getTitre().' « a été ajouté.');
+        $this->addFlash('success', 'Le film a été ajouté.');
         return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
     }
 // Si le formulaire n'est pas bien rempli ou validé, on affiche le formulaire à l'utilisateur pour qu'il puisse le remplir correctement.
@@ -132,9 +132,10 @@ public function edit(int $id, Request $request, FilmRepository $repository, Enti
         // Si le formulaire est bien rempli et validé, on enregistré les modifications dans la base de données.
         if ($form->isSubmitted() && $form->isValid()) {
             $em->flush();
+            $this->addFlash('success', 'Le film a été modifié');
 
-            // On revient sur la liste des films.
-            return $this->redirectToRoute('film_index');
+            // On revient sur la fiche du film.
+            return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
         }
 
         // Sinon on affiche le formulaire à l'utlisateur pour qu'il puisse le remplir correctement.
@@ -145,28 +146,14 @@ public function edit(int $id, Request $request, FilmRepository $repository, Enti
     }
 
     // Supprimer un film existant dans la base.
-   #[Route('/films/{id}/supprimer', name: 'film_delete', methods: ['POST'])]
-   public function delete(int $id, Request $request, FilmRepository $repository, EntityManagerInterface $em): Response
+   #[Route('/films/{id}/supprimer', name: 'film_delete')]
+   public function delete(Film $film, Request $request, EntityManagerInterface $em): RedirectResponse
    {
+    $em->remove($film);
+    $em->flush();
 
-    // On cherche le film dans la base avec son id 
-    $film = $repository->find($id);
-
-
-    // Si le film n'existe pas, on affiche une erreur avec le messaage "Le film 5 n'existe pas"
-    if ($film === null) {
-        throw $this->createNotFoundException("Le film $id n'existe pas");
-    }
-
-    // On vérifie que la commande vient bien du button "Supprimer" creer dans "template/film/show.html.twig"
-    // Si oui, on supprime le film
-    // Si non, on ne fait rien
-    if ($this->isCsrfTokenValid('delete' . $film->getId(), $request->request->get('_token'))) {
-        $em->remove($film);
-        $em->flush();
-    }
-
-    // On revient sur la liste des films.
+    $this->addFlash('success', 'Film supprimé');
     return $this->redirectToRoute('film_index');
-}
+
+   }
 }
