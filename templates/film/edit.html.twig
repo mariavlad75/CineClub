@@ -5,10 +5,15 @@
 {% block body %}
     <h1>Modifier {{ film.titre }}</h1>
 
-    // Le navigateur oblige à remplir les champs obligatoires avec le bon type (texte ou nombre).
-    // Pour désactiver cette validation, on peut ajouter l'attribut novalidate au formulaire
+
+    {#Le navigateur oblige à remplir les champs obligatoires avec le bon type (texte ou nombre).#}
+    {#Pour désactiver cette validation, on peut ajouter l'attribut novalidate au formulaire#}
     {{ form_start(form) }}
+
+
+    {# form_widget affiche tous les champs du formulaire FilmType #}
         {{ form_widget(form) }}
+
         <button>Enregistrer les modifications</button>
     
     {{ form_end(form) }}
