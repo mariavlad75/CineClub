@@ -1,24 +1,47 @@
+{# On utilise le code déjà fait par défaut qui contient (le menu, les couleurs) #}
 {% extends 'base.html.twig' %}
+
+
 {% block title %}{{ film.titre }}{% endblock %}
 
 {% block body %}
 <h1>{{ film.titre }}</h1>
 
+
+{# Les informations du film dans une liste non ordonnée #}
 <ul>
     <li>Année : {{ film.annee }}</li>
     <li>Réalisateur/Réalisatrice : {{ film.realisateur }}</li>
     <li>Genre : {{ film.genre|capitalize }}</li>
     <li>Note du club : {{ film.note }}/10</li>
+
+    {# La durée s'affiche seulement si on la connaît.
+       Exemple : 169 minutes devient "2 h 49". #}
     {% if film.duree is not null %}
         <li>Durée : {{ film.duree // 60 }} h {{ '%02d'|format(film.duree % 60) }}</li>
     {% endif %}
 </ul>
 
+
+{# S'il existe un résumé, on l'affiche.
+Sinon, on écrit "Pas encore de résumé". #}
 {% if film.synopsis %}
     <p>{{ film.synopsis|nl2br }}</p>
 {% else %}
     <p>Pas encore de résumé.</p>
 {% endif %}
 
+
+{# Le bouton Supprimer #}
+<form method="post" action="{{ path('film_delete', { 'id': film.id }) }}" onsubmit="return confirm('Supprimer définitivement ce film ?');">
+
+{# Il y a bien un code caché qui prouve que la demande de suppression vient de ce bouton #}
+<input type="hidden" name="_token" value="{{ csrf_token('delete' ~ film.id) }}">
+
+<button>Supprimer</button>
+
+</form>
+
+{# Un lien pour revenir à la liste #}
 <p><a href="{{ path('film_index') }}">Retour à la liste des films</a></p>
 {% endblock %}
