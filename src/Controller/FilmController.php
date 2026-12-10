@@ -130,7 +130,7 @@ public function edit(int $id, Request $request, FilmRepository $repository, Enti
 
 
         // Si le formulaire est bien rempli et validé, on enregistré les modifications dans la base de données.
-        if ($form->isSubmitted()) { 
+        if ($form->isSubmitted() && $form->isValid()) {
             $em->flush();
 
             // On revient sur la liste des films.
