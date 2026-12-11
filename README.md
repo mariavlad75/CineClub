@@ -2,6 +2,7 @@
 
 1.1. Avec la commande "symfony new cineclub --webapp" j'ai creer le folder cineclub dans VSCode
 Ensuite j'ai creer  trois controlleurs, avec son template Twig avec la commande "php bin/console make:controller ..."
+
 1.2. - HomeController.php
    - templates/home/index.html.twig
 
