@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la soirée{% endblock %}
+
+{% block body %}
+    <h1>Modifier la soirée</h1>
+
+    {# Même formulaire que pour la création, mais déjà rempli #}
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button>Enregistrer</button>
+    {{ form_end(form) }}
+{% endblock %}

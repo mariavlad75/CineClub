@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle soirée{% endblock %}
+
+{% block body %}
+    <h1>Nouvelle soirée</h1>
+
+    
+    {{ form_start(form) }}
+      
+        {{ form_widget(form) }}
+        <button>Créer</button>
+    
+    {{ form_end(form) }}
+{% endblock %}
