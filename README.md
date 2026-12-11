@@ -184,6 +184,14 @@ Pourqoui j'ai fait ça ?
 J'ai fait ça, parce que si je dois changer le formulaire, je le change à un seul endroit dans templates/film/_form.html.twig.
 
 8.2 Messages de confirmation
+Dans le FilmController, j'ai ajouté "addFlash()" (comme post-it) où j'ai écrit un message "Film ajouté", "Film modifiué" et "Film supprimé".
+
+Ensuite le controller m'envoie sur une autre page  avec "redirectToRouter()"
+
+Dans base.html.twig j'ai ajoute app.flashes qui lit le message et l'affiche en hait de la page. S
+
+
+
 
 
 
