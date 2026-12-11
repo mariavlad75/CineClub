@@ -1,7 +1,7 @@
-# 1. Creation dossier CineClub
+# 1. Création dossier CineClub
 
 1.1. Avec la commande "symfony new cineclub --webapp" j'ai creer le folder cineclub dans VSCode
-Ensuite j'ai creer  trois controleurs, avec son template Twig avec la commande "php bin/console make:controller ..."
+Ensuite j'ai creer  trois controlleurs, avec son template Twig avec la commande "php bin/console make:controller ..."
 1.2. - HomeController.php
    - templates/home/index.html.twig
 
@@ -117,15 +117,15 @@ Ensuite j'ai creer  trois controleurs, avec son template Twig avec la commande "
       * modifer une soirée
 
   
-    ##### 6. Modifier un film
+    ##### 7. Modifier un film
 
-6.1 J'ai ajouté une option pour modifier les films existants.
+7.1 J'ai ajouté une option pour modifier les films existants.
 Dans "src/Controller/FilmController.php", j'ai ajouté la route "film_edit" et une méthode "edit()" pour pouvoir modifier un film.
 
-6.2 L'adresse pour l'utiliser est "/films/{id}/edit". Il faut remplacer "{id}" par le numéro du film. 
+7.2 L'adresse pour l'utiliser est "/films/{id}/edit". Il faut remplacer "{id}" par le numéro du film. 
 Dans mon projet, les id commencent à partir de 105, par exemple "/films/105/edit".
 
-6.3 Comment fonctionne ma méthode edit() :
+7.3 Comment fonctionne ma méthode edit() :
 
 - elle cherche le film avec son numéro (id) ;
 - si le film n'existe pas, ça affiche une erreur ;
@@ -133,7 +133,7 @@ Dans mon projet, les id commencent à partir de 105, par exemple "/films/105/edi
 - quand je clique sur « Enregistrer », le film est modifié ;
 - puis je reviens sur la liste des films.
 
-6.4 J'ai créé un nouveau fichier "templates/film/edit.html.twig". C'est la page avec le formulaire de modification.
+7.4 J'ai créé un nouveau fichier "templates/film/edit.html.twig". C'est la page avec le formulaire de modification.
 
 Ce fichier contient :
 
@@ -142,15 +142,15 @@ Ce fichier contient :
 - un bouton « Enregistrer les modifications ».
 - j'ai ajouté un bouton "Annuler" ( si on annule la modification on return sur la page pour supprimer le film)
 
-###### 7.  Supprimer un film déjà créé dans la base
+###### 8.  Supprimer un film déjà créé dans la base
 
-7.1 J'ai ajouté une option pour supprimer les films existants.
+8.1 J'ai ajouté une option pour supprimer les films existants.
 
 Dans "src/Controller/FilmController.php", j'ai ajouté la route "film_delete" et une méthode "delete()" pour pouvoir supprimer un film.
 
-7.2 Dans `templates/film/show.html.twig`, j'ai ajouté le bouton "Supprimer". Il contient un code secret caché (le jeton CSRF) et demande une confirmation avant de supprimer.
+8.2 Dans "templates/film/show.html.twig", j'ai ajouté le bouton "Supprimer". Il contient un code secret caché (le jeton CSRF) et demande une confirmation avant de supprimer.
 
-7.3 Contrairement à la partie "Modifier un film", pour cette partie "Supprimer un film" j'ai ajouté methods: ['POST'] sur la route film_delete, pour qu'un film ne puisse être supprimé qu'avec le bouton "Supprimer" créé sur la page templates/film/show.html.twig. 
+8.3 Contrairement à la partie "Modifier un film", pour cette partie "Supprimer un film" j'ai ajouté methods: ['POST'] sur la route film_delete, pour qu'un film ne puisse être supprimé qu'avec le bouton "Supprimer" créé sur la page templates/film/show.html.twig. 
 
 Si on écrit "/films/105/supprimer" dans le navigateur, ça ne fait rien, et le code secret CSRF envoyé par le bouton prouve que la demande vient bien de ma page.
 
@@ -167,28 +167,35 @@ Je n'avais pas fermé le "if".
 Après avoir mis {% endif %} juste après le else, tous les films ont le bouton "Supprimer".
 
 
-##### 8. Amelioré mon projet
+##### 9. Amelioré mon projet
 
-8.1 Un seul formulaire pour deux pages
+9.1 Un seul formulaire pour deux pages
 
-Avant le formulaire était écrit deux fois : dans "templates/film/new.html.twig" et dans "templates/film/edit.html.twig". 
+9.2 Avant le formulaire était écrit deux fois : dans "templates/film/new.html.twig" et dans "templates/film/edit.html.twig". 
 
-Maintenant, le formulaire est écrit une seule fois dans "templates/film/_form.html.twig"
+9.3 Maintenant, le formulaire est écrit une seule fois dans "templates/film/_form.html.twig"
 
-Dans les deux fichiers new et edit j'ai rétiré tout le code et j'ai ajouté  une ligne qui dit "va chercher le formulaire dans _form.html.twig et mets ce texte sur le bouton.
+9.4 Dans les deux fichiers new et edit j'ai rétiré tout le code et j'ai ajouté  une ligne qui dit "va chercher le formulaire dans _form.html.twig et mets ce texte sur le bouton.
 * Dans new : la ligne avec « Ajouter le film ».
 * Dans edit : la même ligne, mais avec « Enregistrer ».
 
 ****
-Pourqoui j'ai fait ça ?
+9.5 Pourqoui j'ai fait ça ?
 J'ai fait ça, parce que si je dois changer le formulaire, je le change à un seul endroit dans templates/film/_form.html.twig.
 
-8.2 Messages de confirmation
+9.6 Messages de confirmation
 Dans le FilmController, j'ai ajouté "addFlash()" (comme post-it) où j'ai écrit un message "Film ajouté", "Film modifiué" et "Film supprimé".
 
-Ensuite le controller m'envoie sur une autre page  avec "redirectToRouter()"
+9.7 Ensuite le controller m'envoie sur une autre page  avec "redirectToRouter()"
 
-Dans base.html.twig j'ai ajoute app.flashes qui lit le message et l'affiche en hait de la page. S
+9.8 Dans base.html.twig j'ai ajoute app.flashes qui lit le message et l'affiche en haut de la page.
+
+
+##### 10. Rélier une soirée à un film
+
+
+
+
 
 
 
