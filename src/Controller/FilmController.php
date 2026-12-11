@@ -48,7 +48,7 @@ final class FilmController extends AbstractController
         $em->flush();
 
         // On affiche un message de réussite et on redirige vers la page de détail du film.
-        $this->addFlash('success', 'Le film a été ajouté.');
+        $this->addFlash('success', 'Film ajouté.');
         return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
     }
 // Si le formulaire n'est pas bien rempli ou validé, on affiche le formulaire à l'utilisateur pour qu'il puisse le remplir correctement.
@@ -132,7 +132,7 @@ public function edit(int $id, Request $request, FilmRepository $repository, Enti
         // Si le formulaire est bien rempli et validé, on enregistré les modifications dans la base de données.
         if ($form->isSubmitted() && $form->isValid()) {
             $em->flush();
-            $this->addFlash('success', 'Le film a été modifié');
+            $this->addFlash('success', 'Film modifié');
 
             // On revient sur la fiche du film.
             return $this->redirectToRoute('film_show', ['id' => $film->getId()]);

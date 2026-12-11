@@ -3,14 +3,20 @@
 {% block title %}Soirées{% endblock %}
 
 {% block body %}
-<h1>Les soirées du club</h1>
-<ul>
-{% for evenement in evenements %}
-    <li>
-        <a href="{{ path('evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a>
-        : {{ evenement.dateEvenement|date('d/m/Y') }} à {{ evenement.dateEvenement|date('H\\hi') }}
-        ({{ evenement.lieu }})
-    </li>
-{% endfor %}
-</ul>
+    <h1>Soirées</h1>
+
+    {# Lien vers le formulaire de création #}
+    <a href="{{ path('evenement_new') }}">Nouvelle soirée</a>
+
+    <ul>
+        {# On fait une boucle : une ligne par soirée #}
+        {% for evenement in evenements %}
+            <li>
+                {# Le titre est un lien vers la fiche de la soirée #}
+                <a href="{{ path('evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a>
+                {# La date au format français, ex : 18/12/2026 à 20h30 #}
+                — {{ evenement.dateEvenement|date('d/m/Y à H\\hi') }}
+            </li>
+        {% endfor %}
+    </ul>
 {% endblock %}

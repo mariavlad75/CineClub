@@ -82,12 +82,47 @@ Ensuite j'ai creer  trois controleurs, avec son template Twig avec la commande "
     - Dans la base j'ai 12 films
 
 
+    ##### 6. Créer des evenements (soirées films)
+
+    6.1 J'ai créer l'entité Evenement qui represent une soiré dans la base de données avec la commande :
+    "php bin/console make:entity Evenement"
+    Cette entité contient 5 champs ( titre, date Evenement, lieu, description, placesMax)
+    
+     
+    6.2 J'ai créer le contrôleur EvenementController avec la commande :
+    "php bin/console make:controller EvenementController"
+      
+      Même si j'avais déjà un controlleur pour les films, j'ai nécessité un autre controller uniquement pour les soirées.
+      Ce controller permet de faire 4 actions sur les soirées.
+      * créer une soirée
+      * voir la liste et la fiche d'une soirée
+      * modifier une soirée
+      * supprimer une soirée
+
+    6.3 Création du dossier Twig
+
+    # "template/evenement/index.html.twig" - neccesaaire pour : 
+      * afficher toutes les soirées enregistrées dans la base de données
+      * afficher leur noms, la date, le lieu et le nombre de places
+      * ajouté une nouvelle soirée
+      * supprimer les soirées
+
+    # "template/evenement/show.html.twig"  - necessaire pour : 
+      * afficher les informations sétaillées d'une seule soirée
+
+    # "template/evenement/new.html.twig" - necessaire pour : 
+      * afficher un formulaire pour crerr une nouvelle soirée
+
+    # "template/evenement/edit.html.twig" - necessaire pour :
+      * modifer une soirée
+
+  
     ##### 6. Modifier un film
 
 6.1 J'ai ajouté une option pour modifier les films existants.
 Dans "src/Controller/FilmController.php", j'ai ajouté la route "film_edit" et une méthode "edit()" pour pouvoir modifier un film.
 
-6.2L'adresse pour l'utiliser est "/films/{id}/edit". Il faut remplacer "{id}" par le numéro du film. 
+6.2 L'adresse pour l'utiliser est "/films/{id}/edit". Il faut remplacer "{id}" par le numéro du film. 
 Dans mon projet, les id commencent à partir de 105, par exemple "/films/105/edit".
 
 6.3 Comment fonctionne ma méthode edit() :
@@ -105,6 +140,7 @@ Ce fichier contient :
 - le titre « Modifier » + le nom du film ;
 - le formulaire, affiché avec "form_start", "form_widget" et "form_end" ;
 - un bouton « Enregistrer les modifications ».
+- j'ai ajouté un bouton "Annuler" ( si on annule la modification on return sur la page pour supprimer le film)
 
 ###### 7.  Supprimer un film déjà créé dans la base
 
@@ -127,8 +163,26 @@ Dans le fichier templates/film/show.html.twig, le bouton était encore à l'int�
 Je n'avais pas fermé le "if".
 Après avoir mis {% endif %} juste après le else, tous les films ont le bouton "Supprimer".
 
-******
-Créer un seul formulaire pour deux pages
+
+##### 8. Amelioré mon projet
+
+8.1 Un seul formulaire pour deux pages
+
+Avant le formulaire était écrit deux fois : dans "templates/film/new.html.twig" et dans "templates/film/edit.html.twig". 
+
+Maintenant, le formulaire est écrit une seule fois dans "templates/film/_form.html.twig"
+
+Dans les deux fichiers new et edit j'ai rétiré tout le code et j'ai ajouté  une ligne qui dit "va chercher le formulaire dans _form.html.twig et mets ce texte sur le bouton.
+* Dans new : la ligne avec « Ajouter le film ».
+* Dans edit : la même ligne, mais avec « Enregistrer ».
+
+****
+Pourqoui j'ai fait ça ?
+J'ai fait ça, parce que si je dois changer le formulaire, je le change à un seul endroit dans templates/film/_form.html.twig.
+
+8.2 Messages de confirmation
+
+
 
 
 

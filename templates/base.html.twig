@@ -9,6 +9,7 @@
                 nav { padding: 0.5rem 0; }
                 nav a { margin-right: 1rem; }
                 nav a.active { font-weight: bold; text-decoration: underline; }
+                .alert-success { background: #d4edda; color: #155724; padding: 0.5rem 1rem; margin: 0.5rem 0; }
             </style>
         {% endblock %}
 
@@ -36,14 +37,9 @@
 
 
 {% for message in app.flashes('success') %}
-    <p {{ message }}</p>
+    <div class="alert alert-success">{{ message }}</div>
 {% endfor %}
 
-        {% block body %}
-{% for message in app.flashes('success') %}
-    <div class="flash">{{ message }}</div>
-{% endfor %}
-
-        {% endblock %}
+{% block body %} {% endblock %}
     </body>
 </html>

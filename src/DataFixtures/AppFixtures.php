@@ -9,7 +9,7 @@ use Doctrine\Persistence\ObjectManager;
 
 class AppFixtures extends Fixture
 {
-    
+    // Ajouter les soirées dans la methode loud():
     public function load(ObjectManager $manager): void
     {
         $faker = \Faker\Factory::create('fr_FR');
@@ -81,17 +81,15 @@ for ($i = 0; $i < 50; $i++) {
     ['titre' => 'Soirée Pixar', 'dateEvenement' => ' 2027-02-12 18:30', 'lieu' => 'Salle Méliès', 'description' => 'Une soirée en famille autour des films d\'animation,', 'placesMax' => 60]
 ];
 
-foreach ($evenements as $evenementData) {
-    $evenement = new Evenement();
-    $evenement->setTitre($evenementData['titre']);
-    $evenement->setDateEvenement(new \DateTimeImmutable(trim($evenementData['dateEvenement'])));
-    $evenement->setLieu($evenementData['lieu']);
-    $evenement->setDescription($evenementData['description']);
-    $evenement->setPlacesMax($evenementData['placesMax']);
-
-    if (isset($evenementData['film'])) {
-        $evenement->setFilm($filmsCrees[$evenementData['film']]);
-    }
+foreach ($evenements as $data) {
+            $evenement = new Evenement();
+            $evenement->setTitre($data['titre']);
+            $evenement->setDateEvenement(
+                new \DateTimeImmutable($data['dateEvenement'])
+            );
+            $evenement->setLieu($data['lieu']);
+            $evenement->setDescription($data['description']);
+            $evenement->setPlacesMax($data['placesMax']);
 
     $manager->persist($evenement);
 }
