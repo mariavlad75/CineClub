@@ -11,6 +11,15 @@
     <p>{{ evenement.description }}</p>
     <p>Places : {{ evenement.placesMax }}</p>
 
+
+     // Si la soirée a un film
+      {% if evenement.film %}
+      // On affiche le titre du film avec un lien vers sa fiche
+    <p>Au programme : <a href="{{ path('film_show', {id: evenement.film.id}) }}">{{ evenement.film.titre }}</a></p>
+{% else %}
+    <p>Film à venir</p>
+{% endif %}
+
     {# Lien vers la page de modification #}
     <a href="{{ path('evenement_edit', {id: evenement.id}) }}">Modifier</a>
 
@@ -18,6 +27,9 @@
        Si l'on clique sur Annuler, on annule la demande #}
     <a href="{{ path('evenement_delete', {id: evenement.id}) }}"
        onclick="return confirm('Supprimer cette soirée ?')">Supprimer</a>
+
+
+     
 
     {# Retour à la liste #}
     <a href="{{ path('evenement_index') }}">Retour</a>

@@ -151,7 +151,10 @@ Dans "src/Controller/FilmController.php", j'ai ajouté la route "film_delete" et
 7.2 Dans `templates/film/show.html.twig`, j'ai ajouté le bouton "Supprimer". Il contient un code secret caché (le jeton CSRF) et demande une confirmation avant de supprimer.
 
 7.3 Contrairement à la partie "Modifier un film", pour cette partie "Supprimer un film" j'ai ajouté methods: ['POST'] sur la route film_delete, pour qu'un film ne puisse être supprimé qu'avec le bouton "Supprimer" créé sur la page templates/film/show.html.twig. 
+
 Si on écrit "/films/105/supprimer" dans le navigateur, ça ne fait rien, et le code secret CSRF envoyé par le bouton prouve que la demande vient bien de ma page.
+
+La méthode ['POST'] est plus sécurisée par rapport aux autres méthodes.
 
 *******
 Problèmes rencontrés

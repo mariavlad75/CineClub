@@ -40,8 +40,9 @@ class Evenement
     #[Assert\Range(min: 1, max: 500)]
     private ?int $placesMax = null;
 
- #[ORM\ManyToOne(targetEntity: Film::class)]
-  private ?Film $film = null;
+
+    #[ORM\ManyToOne(inversedBy: 'evenements')]
+    private ?Film $film = null;
 
     public function getId(): ?int
     {
@@ -108,6 +109,7 @@ class Evenement
         return $this;
     }
 
+   
     public function getFilm(): ?Film
     {
         return $this->film;

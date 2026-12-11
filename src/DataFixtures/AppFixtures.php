@@ -91,6 +91,10 @@ foreach ($evenements as $data) {
             $evenement->setDescription($data['description']);
             $evenement->setPlacesMax($data['placesMax']);
 
+            if (isset($data['film']) && isset($filmsCrees[$data['film']])) {
+                $evenement->setFilm($filmsCrees[$data['film']]);
+            }
+
     $manager->persist($evenement);
 }
 

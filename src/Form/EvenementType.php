@@ -8,6 +8,8 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use App\Entity\Film;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 
 // Cette classe décrit le formulaire d'une soirée (les champs à remplir)
 class EvenementType extends AbstractType
@@ -34,6 +36,15 @@ class EvenementType extends AbstractType
 
             // Un champ int pour le nombre de places
             ->add('placesMax')
+
+            // Un champ permettant de sélectionner un film
+            ->add('film', EntityType::class, [
+                'class' => Film::class,
+                'choice_label' => 'titre',
+                'required' => false,
+                'placeholder' => 'Aucun film pour le moment',
+                'label' => 'Film projeté',
+            ])
         ;
     }
 

@@ -32,6 +32,21 @@ Sinon, on écrit "Pas encore de résumé". #}
 {% endif %}
 
 
+<h2>Soirées</h2>
+
+{# Si le film n'est projeté à aucune soirée #}
+{% if film.evenements is empty %}
+    <p>Aucune soirée prévue</p>
+{% else %}
+    {# Sinon, on affiche la liste des soirées #}
+    <ul>
+        {% for evenement in film.evenements %}
+            {# Chaque soirée avec un lien vers sa fiche #}
+            <li><a href="{{ path('evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a></li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
 {# Un lien pour supprimer ce film.
    Quand on clique, une fenêtre demande "Supprimer définitivement ce film ?".
    Si on clique sur OK, le film est supprimé.
