@@ -12,9 +12,9 @@
     <p>Places : {{ evenement.placesMax }}</p>
 
 
-     // Si la soirée a un film
+     {# Si la soirée a un film#} 
       {% if evenement.film %}
-      // On affiche le titre du film avec un lien vers sa fiche
+      {# On affiche le titre du film avec un lien vers sa fiche #} 
     <p>Au programme : <a href="{{ path('film_show', {id: evenement.film.id}) }}">{{ evenement.film.titre }}</a></p>
 {% else %}
     <p>Film à venir</p>
