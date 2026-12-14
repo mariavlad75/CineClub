@@ -42,6 +42,7 @@ class Evenement
 
 
     #[ORM\ManyToOne(inversedBy: 'evenements')]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?Film $film = null;
 
     public function getId(): ?int
