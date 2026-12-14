@@ -1,6 +1,6 @@
-# 1. Création dossier CineClub
+# 1. Création du dossier CineClub
 
-1.1. Avec la commande "symfony new cineclub --webapp" j'ai creer le folder cineclub dans VSCode
+1.1. Avec la commande "symfony new cineclub --webapp" j'ai créé le dossier cineclub dans VSCode
 Ensuite j'ai creer  trois controlleurs, avec son template Twig avec la commande "php bin/console make:controller ..."
 
 1.2. - HomeController.php
@@ -10,45 +10,45 @@ Ensuite j'ai creer  trois controlleurs, avec son template Twig avec la commande 
    - templates/cine/index.html.twig  
 
 1.4. - FilmController.php, qui contient la liste de 6 films (id, titre, année, réalisateur, genre, note)
-   - templates/films/index.html.twig
+   - templates/film/index.html.twig
 
-   - J'ai crer un autre fichier twig nommée templates/film/show.html.twig qui affiche les informations detaillées de chaque film
+   - J'ai crer un autre fichier twig nommée templates/film/show.html.twig qui affiche les informations détaillées de chaque film
 
    - J'ai lancé le serveur avec la commande " symfony serve -d"
 
    ## 2. Configurer la base de données
 
-   2.1. J'ai creer un fichier nommée .env.local qui contient les réglages personnels et il n'est pas commité sur Git avec cette ligne  
+   2.1. J'ai créé un fichier nommé .env.local qui contient les réglages personnels et il n'est pas commité sur Git avec cette ligne  
 
    DATABASE_URL="mysql://root:@127.0.0.1:3306/cineclub?serverVersion=8.0.30&charset=utf8mb4"
 
    ### 3. Créer la base de données
 
-   3.1. Avec la commande bin/console doctrine:database:create j'ai creer la base cineclub sur PHPMyAdmin
+   3.1. Avec la commande php bin/console doctrine:database:create j'ai creer la base cineclub sur PHPMyAdmin
 
-   3.2. Problèmes recontres et solutions:
+   3.2. Problèmes rencontrés et solutions:
 
      1. Problème : 
-    -  La base cineclub n'apparatre pas dans PHPMyAdmin, j'ai eu ce message d'erreur (Could not create database "app" for connection named default An exception occurred in the driver: could not find driver).
+    -  La base cineclub n'apparaissait pas dans PHPMyAdmin, j'ai eu ce message d'erreur (Could not create database "app" for connection named default An exception occurred in the driver: could not find driver).
     1. Solutions : 
-    - J'ai verifié ce que Symfony lit avec la commande "php bin/console debug:dotenv"
-    - J'ai constaté que la valeur qui se trouve dans .env.local n'est pas trouvé. 
-   -  La DATABASE_URL trouvée est celle de .env qui affiche DATABASE_URL   postgresql://app... et qui a ete creer par default. J'ai enregistré le fichier .env.local, qui n'avait pas été sauvegardé. C'est pour cette raison que la DATABASE_URL de .env.local n'a pas trouvée.
+    - J'ai vérifié ce que Symfony lit avec la commande "php bin/console debug:dotenv"
+    - J'ai constaté que la valeur qui se trouve dans .env.local n'était pas trouvée. 
+    -  La DATABASE_URL trouvée est celle de .env qui affiche DATABASE_URL   postgresql://app... et qui a été créée par défaut. J'ai enregistré le fichier .env.local, qui n'avait pas été sauvegardé. C'est pour cette raison que la DATABASE_URL de .env.local n'a pas été trouvée.
 
 
-   2. Probleme :
+    2. Problème :
    - J'ai eu toujours le message d'erreur (Could not create database "app" for connection named default An exception occurred in the driver: could not find driver).
-   2. Solutions :
-   - J'ai vérifie quel PHP utlilise le terminal (il faut utilise cel de Laragon, pas celui de Scoop) avec les commanndes :
-   * where.exe php - cherche ou se trouve le program php sur l'ordinateur et affiche le chemin
+    2. Solutions :
+   - J'ai vérifie quel PHP utilise le terminal (il faut utilise celui de Laragon, pas celui de Scoop) avec les commandes :
+   * where.exe php - cherche ou se trouve le programme php sur l'ordinateur et affiche le chemin
    * php -v - affiche la version de PHP
    * php --ini - affiche le fichier de configuration que ce PHP lit
 
 
-    3. Problème :
+     3. Problème :
    - J'ai cherche que pdo_mysql est bien dans la liste avec la commande 
      "php -m | findstr /i mysql"
-   - J'ai constaté que  le terminalm n'utlise pas le PHP de Laragon, mais celui de Scoop
+   - J'ai constaté que  le terminal n'utlise pas le PHP de Laragon, mais celui de Scoop
      3. Solutions :
    Dans le terminal j'ai lancé la commande : 
    "$env:Path = "C:\laragon\bin\php\php-8.6.0-Win32-vs18-x64;" + $env:Path",
@@ -58,34 +58,34 @@ Ensuite j'ai creer  trois controlleurs, avec son template Twig avec la commande 
 
 
     3.3 Résultat :
-    La base a bien ete creer dans la base de donné PHPMy Admin, avec la commande :
+    La base bien été créée dans la base de données PHPMy Admin, avec la commande :
     "php bin/console doctrine:database:create"
 
-    #### 4. Creer les tables (entités et migration)
-    - J'ai verifier si la table film existe dans la base avec la commande :
+    ## 4. Créer les tables (entités et migration)
+    - J'ai vérifié si la table film existe dans la base avec la commande :
     "php bin/console doctrine:migrations:status", mais la base est vide.
 
-    - Avec la commande "php bin/console make:entity Film", j'ai creer deux fichiers scr/Entity/Film.php (la descriptiopn de la table) et scr/Repository/FilmRepository.php (qui c'etait creer automatiquement)
+    - Avec la commande "php bin/console make:entity Film", j'ai créé deux fichiers scr/Entity/Film.php (la description de la table) et scr/Repository/FilmRepository.php (qui a été créé automatiquement)
     - Le terminal demande ensuite les champs de la table (champ, type, précision)
-    - Le champ id n'est pas créer, Symfony l'ajoute par default
+    - Le champ id n'est pas créer, Symfony l'ajoute par défaut
 
-    - Avec la commande "php bin/console make:migration" j'ai génére la migration, puis avec la commande :
+    - Avec la commande "php bin/console make:migration" j'ai généré la migration, puis avec la commande :
     "php bin/console doctrine:migrations:migrate" j'ai creer la table "film" dans la base 'cineclub'
 
-    ##### 5. Remplir la base avec des fixtures
+    ### 5. Remplir la base avec des fixtures
     5.1 Installer le bundle avec la commande : 
-    "composer require --dev orm-fixtures" et le fichier scr/DataFixures/AppFixures a été créer.
+    "composer require --dev orm-fixtures" et le fichier src/DataFixtures/AppFixtures a été créé.
     - Dans AppFixures j'ai créer un tableau qui contient 12 films. Chaque film est lui-meme un tableau avec des clés (titre, annee, realisateur, genre, note) et ses valeurs.
-    - La boucle foreach prendre les films un par un.
+    - La boucle foreach prend les films un par un.
 
-    5.2 Avec la comande "php bin/console doctrine:fixtures:load", le données existantes dans la base cineclub vont etre suprimées avant d'inserer les nouveau films.
+    5.2 Avec la commande "php bin/console doctrine:fixtures:load", le données existantes dans la base cineclub vont etre supprimées avant d'inserer les nouveaux films.
     - J'ai choisi l'option yes
     - Dans la base j'ai 12 films
 
 
-    ##### 6. Créer des evenements (soirées films)
+    #### 6. Créer des événements (soirées films)
 
-    6.1 J'ai créer l'entité Evenement qui represent une soiré dans la base de données avec la commande :
+    6.1 J'ai créer l'entité "Evenement" qui représente une soirée dans la base de données avec la commande :
     "php bin/console make:entity Evenement"
     Cette entité contient 5 champs ( titre, date Evenement, lieu, description, placesMax)
     
@@ -93,7 +93,7 @@ Ensuite j'ai creer  trois controlleurs, avec son template Twig avec la commande 
     6.2 J'ai créer le contrôleur EvenementController avec la commande :
     "php bin/console make:controller EvenementController"
       
-      Même si j'avais déjà un controlleur pour les films, j'ai nécessité un autre controller uniquement pour les soirées.
+      Même si j'avais déjà un controlleur pour les films, j'ai eu besoin d'un autre controller uniquement pour les soirées.
       Ce controller permet de faire 4 actions sur les soirées.
       * créer une soirée
       * voir la liste et la fiche d'une soirée
@@ -102,29 +102,31 @@ Ensuite j'ai creer  trois controlleurs, avec son template Twig avec la commande 
 
     6.3 Création du dossier Twig
 
-    # "template/evenement/index.html.twig" - neccesaaire pour : 
+    # "templates/evenement/index.html.twig" - nécessaire pour : 
       * afficher toutes les soirées enregistrées dans la base de données
-      * afficher leur noms, la date, le lieu et le nombre de places
-      * ajouté une nouvelle soirée
-      * supprimer les soirées
+      * afficher leurs noms, la date, le lieu et le nombre de places
+      * ajouter une nouvelle soirée
+      
 
-    # "template/evenement/show.html.twig"  - necessaire pour : 
-      * afficher les informations sétaillées d'une seule soirée
+    # "templates/evenement/show.html.twig"  - nécessaire pour : 
+      * afficher les informations détaillées d'une seule soirée
+      * afficher le film au programme ou « Film à venir »
+      * modifier la soirée 
+      * supprimer la soirée
 
-    # "template/evenement/new.html.twig" - necessaire pour : 
-      * afficher un formulaire pour crerr une nouvelle soirée
+    # "templates/evenement/new.html.twig" - nécessaire pour : 
+      * afficher un formulaire pour créer une nouvelle soirée
 
-    # "template/evenement/edit.html.twig" - necessaire pour :
-      * modifer une soirée
+    # "templates/evenement/edit.html.twig" - nécessaire pour :
+      * modifier une soirée
 
   
-    ##### 7. Modifier un film
+    ## 7. Modifier un film
 
 7.1 J'ai ajouté une option pour modifier les films existants.
 Dans "src/Controller/FilmController.php", j'ai ajouté la route "film_edit" et une méthode "edit()" pour pouvoir modifier un film.
 
 7.2 L'adresse pour l'utiliser est "/films/{id}/edit". Il faut remplacer "{id}" par le numéro du film. 
-Dans mon projet, les id commencent à partir de 105, par exemple "/films/105/edit".
 
 7.3 Comment fonctionne ma méthode edit() :
 
@@ -132,7 +134,7 @@ Dans mon projet, les id commencent à partir de 105, par exemple "/films/105/edi
 - si le film n'existe pas, ça affiche une erreur ;
 - sinon, elle affiche le formulaire déjà rempli ;
 - quand je clique sur « Enregistrer », le film est modifié ;
-- puis je reviens sur la liste des films.
+- puis je reviens sur la fiche du film
 
 7.4 J'ai créé un nouveau fichier "templates/film/edit.html.twig". C'est la page avec le formulaire de modification.
 
@@ -141,9 +143,9 @@ Ce fichier contient :
 - le titre « Modifier » + le nom du film ;
 - le formulaire, affiché avec "form_start", "form_widget" et "form_end" ;
 - un bouton « Enregistrer les modifications ».
-- j'ai ajouté un bouton "Annuler" ( si on annule la modification on return sur la page pour supprimer le film)
+- j'ai ajouté un bouton "Annuler" ( si on annule la modification on return sur la fiche du film)
 
-###### 8.  Supprimer un film déjà créé dans la base
+### 8.  Supprimer un film déjà créé dans la base
 
 8.1 J'ai ajouté une option pour supprimer les films existants.
 
@@ -168,7 +170,7 @@ Je n'avais pas fermé le "if".
 Après avoir mis {% endif %} juste après le else, tous les films ont le bouton "Supprimer".
 
 
-##### 9. Amelioré mon projet
+#### 9. Améliorer mon projet
 
 9.1 Un seul formulaire pour deux pages
 
@@ -176,27 +178,77 @@ Après avoir mis {% endif %} juste après le else, tous les films ont le bouton 
 
 9.3 Maintenant, le formulaire est écrit une seule fois dans "templates/film/_form.html.twig"
 
-9.4 Dans les deux fichiers new et edit j'ai rétiré tout le code et j'ai ajouté  une ligne qui dit "va chercher le formulaire dans _form.html.twig et mets ce texte sur le bouton.
+9.4 Dans les deux fichiers "new" et "edit" j'ai retiré tout le code et j'ai ajouté  une ligne qui dit "va chercher le formulaire dans _form.html.twig et mets ce texte sur le bouton.
 * Dans new : la ligne avec « Ajouter le film ».
 * Dans edit : la même ligne, mais avec « Enregistrer ».
 
 ****
-9.5 Pourqoui j'ai fait ça ?
+9.5 Pourquoi j'ai fait ça ?
 J'ai fait ça, parce que si je dois changer le formulaire, je le change à un seul endroit dans templates/film/_form.html.twig.
 
 9.6 Messages de confirmation
-Dans le FilmController, j'ai ajouté "addFlash()" (comme post-it) où j'ai écrit un message "Film ajouté", "Film modifiué" et "Film supprimé".
+Dans le FilmController, j'ai ajouté "addFlash()" (comme post-it) où j'ai écrit un message "Film ajouté", "Film modifié" et "Film supprimé".
 
-9.7 Ensuite le controller m'envoie sur une autre page  avec "redirectToRouter()"
+9.7 Ensuite le controller m'envoie sur une autre page  avec "redirectToRoute()"
 
-9.8 Dans base.html.twig j'ai ajoute app.flashes qui lit le message et l'affiche en haut de la page.
-
-
-##### 10. Rélier une soirée à un film
+9.8 Dans base.html.twig j'ai ajouté "app.flashes" qui lit le message et l'affiche en haut de la page.
 
 
+## 10. Relier une soirée à un film
+- Une soirée projette un seul film.
+- Un film peut être projeté à plusieurs soirées.
+- Pour ça j'ai utilisé la relation "ManyToOne".
+
+10.1 L'entité "Evenement" et la propriété "film" existaient déjà.
+
+10.2 J'ai ajouté :
+- dans "Film.php" : la propriété "$evenements" (qui contient la liste de ses soirées).
+- le formulaire : une liste déroulante permet de choisir un film, ou aucun.
+- la fiche d'une soirée : elle affiche "Au programme" : titre du film » (avec un lien), ou "Film à venir".
+- la fiche d'un film : elle affiche ses soirées, ou "Aucune soirée prévue".
+- les fixtures : trois soirées ont un film.
+- la suppression : j'ai corrigé l'erreur expliquée ci-dessous :
+* dans la base de données, la colonne "film_id" de la table "evenement" contient l'id du film.
+* demandé dans l'énoncé, j'ai supprimé un film projeté à une soirée, et j'ai eu une erreur
+* dans "Evenement.php" j'ai ajouté : "#[ORM\JoinColumn(onDelete: 'SET NULL')]" - qui signifie "Si le film est supprimé, la soirée reste et son film_id devient NULL (Film à venir)".
+* faire la migration
 
 
+### 11. Les relation
+* Ajouter la section "Commentaires"
+
+11.1 Au début, j'ai créé l'entité "Commentaires.php", avec la commande "php bin/console make:entity Commentaire", et j'ai ajouté la relation "film" (ManyToOne).
+
+11.2 J'ai créé un CRUD avec la commande avec la commande "php bin/console make:crud Commentaire", et tous les fichiers ont été créés automatiquement.
+
+11.3 Le CRUD avait été généré avant la relation, donc le champ "film" n'était pas dans le formulaire. Je l'ai ajouté à la main dans "CommentaireType".php"
+
+11.4 J'ai créé une branche pour travailler sans risque : git switch -c critiques.
+
+11.5 J'ai créé l'entité "Critique" ou j'ai ajouté 4 champs (auteur, note, texte, creeLe)
+* dans l'entité j'ai ajouté un constructeur qui remplit "creeLe avec la date du jour.
+* j'ai fait une migration
+
+11.6 Création le CRUD de "Critique" 
+* Dans le navigateur j'ai ouvert /critique, puis j'ai créé une critique avec un texte :
+
+![alt text](image.png)
+- j'ai modifié la critique
+- j'ai supprimé la critique
+
+
+11.7 J'ai supprimé le champ ""creeLe" du formulaire situé dans "CritiqueType, car la date est remplie automatiquement par le constructeur "CritiqueController.php". 
+L'utilisateur ne doit pas la choisir ni la modifié.
+
+11.8 J'ai traduit en français les textes des templates qui génèren (titres, boutons, liens "back to list", "edit", "delete"…).
+
+11.9 Dans "Critique.php" j'ai ajoute :
+* "use Symfony\Component\Validator\Constraints as Assert"
+* auteur obligatoire
+* note entre 0 et 10
+* texte de 10 caractères minimum
+
+11.10 Dans templates/home/base/html.twig j'ai ajouté un lien "Critiques" dans le meniu.
 
 
 

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la critique{% endblock %}
+
+{% block body %}
+    <h1>Modifier la critique</h1>
+
+    {{ include('critique/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    <a href="{{ path('app_critique_index') }}">Retour à la liste</a>
+
+    {{ include('critique/_delete_form.html.twig') }}
+{% endblock %}

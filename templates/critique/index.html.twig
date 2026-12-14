@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des critiques{% endblock %}
+
+{% block body %}
+    <h1>Liste des critiques</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Auteur</th>
+                <th>Note</th>
+                <th>Texte</th>
+                <th>CreeLe</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for critique in critiques %}
+            <tr>
+                <td>{{ critique.id }}</td>
+                <td>{{ critique.auteur }}</td>
+                <td>{{ critique.note }}</td>
+                <td>{{ critique.texte }}</td>
+                <td>{{ critique.creeLe ? critique.creeLe|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_critique_show', {'id': critique.id}) }}">Afficher</a>
+                    <a href="{{ path('app_critique_edit', {'id': critique.id}) }}">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">Aucune critique</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_critique_new') }}">Nouvelle critique</a>
+{% endblock %}

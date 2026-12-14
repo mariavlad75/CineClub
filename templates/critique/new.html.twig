@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle critique{% endblock %}
+
+{% block body %}
+    <h1>Nouvelle critique</h1>
+
+    {{ include('critique/_form.html.twig') }}
+
+    <a href="{{ path('app_critique_index') }}">Retour à la liste</a>
+{% endblock %}

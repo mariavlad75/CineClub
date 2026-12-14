@@ -1,22 +1,22 @@
 <?php
 
 namespace App\Entity;
-
+                                                                      
 use App\Repository\FilmRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints as Assert;                     
 
 #[ORM\Entity(repositoryClass: FilmRepository::class)]
 class Film
 {
-    #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
+    #[ORM\Id]                                                                     
+    #[ORM\GeneratedValue]                   
+    #[ORM\Column]                                                          
     private ?int $id = null;
-
+                                                                              
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
     #[Assert\Length(min: 2, max: 255)]
@@ -24,7 +24,7 @@ class Film
 
     #[ORM\Column]
     #[Assert\NotBlank(message: 'L\'année est obligatoire.')]
-    #[Assert\Range(min: 1895, max: 2027)]
+    #[Assert\Range(min: 1895, max: 2027)]                                                                                                       
     private ?int $annee = null;
 
     #[ORM\Column(length: 255)]
@@ -55,9 +55,16 @@ class Film
     #[ORM\OneToMany(targetEntity: Evenement::class, mappedBy: 'film')]
     private Collection $evenements;
 
+    /**
+     * @var Collection<int, Commentaire>
+     */
+    #[ORM\OneToMany(targetEntity: Commentaire::class, mappedBy: 'film')]
+    private Collection $commentaires;
+
     public function __construct()
     {
         $this->evenements = new ArrayCollection();
+        $this->commentaires = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -173,6 +180,36 @@ class Film
             // set the owning side to null (unless already changed)
             if ($evenement->getFilm() === $this) {
                 $evenement->setFilm(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Commentaire>
+     */
+    public function getCommentaires(): Collection
+    {
+        return $this->commentaires;
+    }
+
+    public function addCommentaire(Commentaire $commentaire): static
+    {
+        if (!$this->commentaires->contains($commentaire)) {
+            $this->commentaires->add($commentaire);
+            $commentaire->setFilm($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCommentaire(Commentaire $commentaire): static
+    {
+        if ($this->commentaires->removeElement($commentaire)) {
+            // set the owning side to null (unless already changed)
+            if ($commentaire->getFilm() === $this) {
+                $commentaire->setFilm(null);
             }
         }
 

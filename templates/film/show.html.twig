@@ -55,4 +55,16 @@ Sinon, on écrit "Pas encore de résumé". #}
 
 {# Un lien pour revenir à la liste de tous les films. #}
 <p><a href="{{ path('film_index') }}">Retour à la liste des films</a></p>
+
+{# Afficher le titre de la section (Commantaires), avec les nombre  #}
+<h2>Commentaires ({{ film.commentaires|length }})</h2>
+
+{# Afficher les avis sur un film, l'un aprés l'autre #}
+{% for commentaire in film.commentaires %}
+
+    <p><strong>{{ commentaire.auteur }}</strong> : {{ commentaire.texte }}</p>
+{% else %}
+    <p>Pas encore de commentaire.</p>
+{% endfor %}
+
 {% endblock %}

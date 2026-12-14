@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Critique{% endblock %}
+
+{% block body %}
+    <h1>Critique</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ critique.id }}</td>
+            </tr>
+            <tr>
+                <th>Auteur</th>
+                <td>{{ critique.auteur }}</td>
+            </tr>
+            <tr>
+                <th>Note</th>
+                <td>{{ critique.note }}</td>
+            </tr>
+            <tr>
+                <th>Texte</th>
+                <td>{{ critique.texte }}</td>
+            </tr>
+            <tr>
+                <th>Créée le</th>
+                <td>{{ critique.creeLe ? critique.creeLe|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_critique_index') }}">Retour à la liste</a>
+
+    <a href="{{ path('app_critique_edit', {'id': critique.id}) }}">Modifier</a>
+
+    {{ include('critique/_delete_form.html.twig') }}
+{% endblock %}
