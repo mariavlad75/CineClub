@@ -46,31 +46,6 @@ class AppFixtures extends Fixture
             $filmsCrees[$film['titre']] = $newFilm;
         }
 
-// Création de 50 films aléatoires
-for ($i = 0; $i < 50; $i++) {
-    $film = new Film();
-
-    $film->setTitre(rtrim($faker->sentence(3), '.'));
-    $film->setAnnee($faker->numberBetween(1950, 2026));
-    $film->setRealisateur($faker->name());
-
-    $film->setGenre($faker->randomElement([
-        'animation',
-        'thriller',
-        'science-fiction',
-        'western',
-        'drame',
-        'policier',
-        'comédie'
-    ]));
-
-    $film->setNote($faker->numberBetween(1, 10));
-    $film->setSynopsis($faker->text(200));
-    $film->setDuree($faker->numberBetween(70, 210));
-
-    $manager->persist($film);
-}
-
 
         // Création des evénements
  $evenements = [

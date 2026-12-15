@@ -318,6 +318,13 @@ Exemple :
 ![alt text](image-8.png)
 
 
+11.4 Supprimer un film critiqué
+
+* Dans l'entité "Critique.php", j'ai ajouté "onDelete: 'CASCADE' à l'attribut "#[ORM\JoinColumn" de la propriété "film", qui signifie que si on supprime un film, automatiquement les critiques seront supprimées.
+
+ 
+
+
 
 
 
