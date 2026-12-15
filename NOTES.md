@@ -1,6 +1,6 @@
 Reponse "Symfony · make:crud et les relations"
 
-Exercise - Générer le CRUD 
+Exercise 2 - Générer le CRUD 
 2.3 Différences entre CritiqueController et FilmController
 
 1. La route
@@ -16,5 +16,11 @@ Exercise - Générer le CRUD
 - chaque route précise ses méthodes (GET, POST)
 * FilmController : 
 - les routes ne précisent aucune méthode.
+
+
+Exercise 3
+
+Pourquoi est-ce nécessaire de vider la table "critique" dans phpMyAdmin ?
+- c'est necessaire parce que on doit relier les critiques a chaque film
 
 

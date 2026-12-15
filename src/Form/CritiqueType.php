@@ -6,6 +6,8 @@ use App\Entity\Critique;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use App\Entity\Film;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 
 class CritiqueType extends AbstractType
 {
@@ -14,9 +16,12 @@ class CritiqueType extends AbstractType
         $builder
             ->add('auteur')
             ->add('note')
-            ->add('texte', null, [
-                'widget' => 'single_text'
-            ])
+            ->add('texte')
+            ->add('film', EntityType::class, [
+                 'class' => Film::class,
+                 'choice_label' => 'titre',
+                 'placeholder' => 'Choisir un film',
+])
         ;
     }
 

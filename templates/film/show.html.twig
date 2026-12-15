@@ -67,4 +67,23 @@ Sinon, on écrit "Pas encore de résumé". #}
     <p>Pas encore de commentaire.</p>
 {% endfor %}
 
+<p>Nombre de critiques : {{ film.critiques|length }}</p>
+
+{% for critique in film.critiques %}
+    <div>
+        <p>
+            {{ critique.auteur }} - Note : {{ critique.note }} - {{ critique.creeLe|date('d/m/Y') }}
+        </p>
+        <p>{{ critique.texte }}</p>
+    </div>
+{% else %}
+    <p>Pas encore de critique</p>
+   
+{% endfor %}
+
+ <p>Moyenne des critiques : {{ film.moyenneCritiques|number_format(1, ',') }}</p>
+ 
+<a href="{{ path('app_critique_new') }}">Écrire une critique</a>
+
+
 {% endblock %}

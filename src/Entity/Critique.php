@@ -30,6 +30,10 @@ class Critique
     #[ORM\Column]
     private ?\DateTimeImmutable $creeLe = null;
 
+    #[ORM\ManyToOne(inversedBy: 'critiques')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Film $film = null;
+
     public function __construct()
 {
     $this->creeLe = new \DateTimeImmutable();
@@ -84,6 +88,18 @@ class Critique
     public function setCreeLe(\DateTimeImmutable $creeLe): static
     {
         $this->creeLe = $creeLe;
+
+        return $this;
+    }
+
+    public function getFilm(): ?Film
+    {
+        return $this->film;
+    }
+
+    public function setFilm(?Film $film): static
+    {
+        $this->film = $film;
 
         return $this;
     }

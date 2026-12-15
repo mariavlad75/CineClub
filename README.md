@@ -215,40 +215,46 @@ Dans le FilmController, j'ai ajouté "addFlash()" (comme post-it) où j'ai écri
 
 
 ### 11. Les relation
-* Ajouter la section "Commentaires"
+* 11. 1Ajouter la section "Commentaires"
 
-11.1 Au début, j'ai créé l'entité "Commentaires.php", avec la commande "php bin/console make:entity Commentaire", et j'ai ajouté la relation "film" (ManyToOne).
+* Au début, j'ai créé l'entité "Commentaires.php", avec la commande "php bin/console make:entity Commentaire", et j'ai ajouté la relation "film" (ManyToOne).
 
-11.2 J'ai créé un CRUD avec la commande avec la commande "php bin/console make:crud Commentaire", et tous les fichiers ont été créés automatiquement.
+* J'ai créé un CRUD avec la commande avec la commande "php bin/console make:crud Commentaire", et tous les fichiers ont été créés automatiquement.
 
-11.3 Le CRUD avait été généré avant la relation, donc le champ "film" n'était pas dans le formulaire. Je l'ai ajouté à la main dans "CommentaireType".php"
+* Le CRUD avait été généré avant la relation, donc le champ "film" n'était pas dans le formulaire. Je l'ai ajouté à la main dans "CommentaireType".php"
 
-11.4 J'ai créé une branche pour travailler sans risque : git switch -c critiques.
+* J'ai créé une branche pour travailler sans risque : git switch -c critiques.
 
-11.5 J'ai créé l'entité "Critique" ou j'ai ajouté 4 champs (auteur, note, texte, creeLe)
-* dans l'entité j'ai ajouté un constructeur qui remplit "creeLe avec la date du jour.
-* j'ai fait une migration
+* J'ai créé l'entité "Critique" ou j'ai ajouté 4 champs (auteur, note, texte, creeLe)
+- dans l'entité j'ai ajouté un constructeur qui remplit "creeLe avec la date du jour.
+- j'ai fait une migration
 
-11.6 Création le CRUD de "Critique" 
-* Dans le navigateur j'ai ouvert /critique, puis j'ai créé une critique avec un texte :
+* Création le CRUD de "Critique" 
+- Dans le navigateur j'ai ouvert /critique, puis j'ai créé une critique avec un texte :
 
 ![alt text](image.png)
 - j'ai modifié la critique
 - j'ai supprimé la critique
 
 
-11.7 J'ai supprimé le champ ""creeLe" du formulaire situé dans "CritiqueType, car la date est remplie automatiquement par le constructeur "CritiqueController.php". 
+* J'ai supprimé le champ ""creeLe" du formulaire situé dans "CritiqueType, car la date est remplie automatiquement par le constructeur "CritiqueController.php". 
 L'utilisateur ne doit pas la choisir ni la modifié.
 
-11.8 J'ai traduit en français les textes des templates qui génèren (titres, boutons, liens "back to list", "edit", "delete"…).
+* J'ai traduit en français les textes des templates qui génèren (titres, boutons, liens "back to list", "edit", "delete"…).
 
-11.9 Dans "Critique.php" j'ai ajoute :
-* "use Symfony\Component\Validator\Constraints as Assert"
-* auteur obligatoire
-* note entre 0 et 10
-* texte de 10 caractères minimum
+* Dans "Critique.php" j'ai ajoute :
+- auteur obligatoire
+- note entre 0 et 10
+- texte de 10 caractères minimum
 
-11.10 Dans templates/home/base/html.twig j'ai ajouté un lien "Critiques" dans le meniu.
+* Dans templates/home/base/html.twig j'ai ajouté un lien "Critiques" dans le meniu.
+
+10.2 Relier les critiques aux films
+
+* Dans "Critique.php" j'ai ajouté :
+- le type "relation pour un film
+- 
+
 
 
 

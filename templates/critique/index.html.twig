@@ -3,6 +3,12 @@
 {% block title %}Liste des critiques{% endblock %}
 
 {% block body %}
+
+<style>
+    table td, table th {
+        padding: 4px 12px;
+    }
+</style>
     <h1>Liste des critiques</h1>
 
     <table class="table">
@@ -12,23 +18,29 @@
                 <th>Auteur</th>
                 <th>Note</th>
                 <th>Texte</th>
-                <th>CreeLe</th>
-                <th>actions</th>
+                <th>Crée le</th>
+                <th>Film</th>
+                <th>Actions</th>
+                
             </tr>
         </thead>
         <tbody>
         {% for critique in critiques %}
-            <tr>
-                <td>{{ critique.id }}</td>
-                <td>{{ critique.auteur }}</td>
-                <td>{{ critique.note }}</td>
-                <td>{{ critique.texte }}</td>
-                <td>{{ critique.creeLe ? critique.creeLe|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_critique_show', {'id': critique.id}) }}">Afficher</a>
-                    <a href="{{ path('app_critique_edit', {'id': critique.id}) }}">Modifier</a>
-                </td>
-            </tr>
+           <tr>
+    <td>{{ critique.id }}</td>
+    <td>{{ critique.auteur }}</td>
+    <td>{{ critique.note }}</td>
+    <td>{{ critique.texte }}</td>
+    <td>{{ critique.creeLe ? critique.creeLe|date('Y-m-d H:i:s') : '' }}</td>
+    <td>
+    
+        <a href="{{ path('film_show', {'id': critique.film.id}) }}">{{ critique.film.titre }}</a>
+    </td>
+    <td>
+        <a href="{{ path('app_critique_show', {'id': critique.id}) }}">Afficher</a>
+        <a href="{{ path('app_critique_edit', {'id': critique.id}) }}">Modifier</a>
+    </td>
+</tr>
         {% else %}
             <tr>
                 <td colspan="6">Aucune critique</td>
