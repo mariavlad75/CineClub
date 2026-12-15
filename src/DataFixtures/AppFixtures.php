@@ -6,6 +6,7 @@ use App\Entity\Evenement;
 use App\Entity\Film;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use App\Entity\Critique;
 
 class AppFixtures extends Fixture
 {
@@ -71,6 +72,25 @@ foreach ($evenements as $data) {
             }
 
     $manager->persist($evenement);
+}
+
+// Création des critiques
+$critiques = [
+    ['film' => 'Titanic',   'auteur' => 'Alice', 'note' => 9,  'texte' => 'Une histoire d\'amour qui reste en tête.'],
+    ['film' => 'Titanic',   'auteur' => 'Bob',   'note' => 6,  'texte' => 'Un peu long, mais bien réalisé.'],
+    ['film' => 'Inception', 'auteur' => 'Chloé', 'note' => 8,  'texte' => 'Un scénario très original.'],
+    ['film' => 'Inception', 'auteur' => 'David', 'note' => 10, 'texte' => 'Un chef-d\'œuvre, à voir absolument.'],
+    ['film' => 'Parasite',  'auteur' => 'Emma',  'note' => 7,  'texte' => 'Une critique sociale intelligente.'],
+    ['film' => 'Parasite',  'auteur' => 'Farid', 'note' => 5,  'texte' => 'Bien, mais je m\'attendais à mieux.'],
+];
+
+foreach ($critiques as $data) {
+    $critique = new Critique();
+    $critique->setAuteur($data['auteur']);
+    $critique->setNote($data['note']);
+    $critique->setTexte($data['texte']);
+    $critique->setFilm($filmsCrees[$data['film']]);
+    $manager->persist($critique);
 }
 
 $manager->flush();
