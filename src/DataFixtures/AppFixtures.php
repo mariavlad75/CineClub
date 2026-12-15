@@ -79,9 +79,9 @@ $critiques = [
     ['film' => 'Titanic',   'auteur' => 'Alice', 'note' => 9,  'texte' => 'Une histoire d\'amour qui reste en tête.'],
     ['film' => 'Titanic',   'auteur' => 'Bob',   'note' => 6,  'texte' => 'Un peu long, mais bien réalisé.'],
     ['film' => 'Inception', 'auteur' => 'Chloé', 'note' => 8,  'texte' => 'Un scénario très original.'],
-    ['film' => 'Inception', 'auteur' => 'David', 'note' => 10, 'texte' => 'Un chef-d\'œuvre, à voir absolument.'],
-    ['film' => 'Parasite',  'auteur' => 'Emma',  'note' => 7,  'texte' => 'Une critique sociale intelligente.'],
-    ['film' => 'Parasite',  'auteur' => 'Farid', 'note' => 5,  'texte' => 'Bien, mais je m\'attendais à mieux.'],
+    ['film' => 'Inception', 'auteur' => 'David', 'note' => 10, 'texte' => 'Un film captivant'],
+    ['film' => 'Interstellar', 'auteur' => 'Emma',  'note' => 8,  'texte' => 'Une belle aventure dans l\'espace.'],
+    ['film' => 'Interstellar', 'auteur' => 'Farid', 'note' => 5,  'texte' => 'Trop compliqué pour moi'],
 ];
 
 foreach ($critiques as $data) {
