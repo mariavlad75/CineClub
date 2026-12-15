@@ -322,7 +322,12 @@ Exemple :
 
 * Dans l'entité "Critique.php", j'ai ajouté "onDelete: 'CASCADE' à l'attribut "#[ORM\JoinColumn" de la propriété "film", qui signifie que si on supprime un film, automatiquement les critiques seront supprimées.
 
- 
+11.5 Les fixtures
+
+* J'ai ajouté dans "AppFixtures.php" 6 critiques réparties sur 3 films (Titanic, Inception, Interstellar), avec des notes différentes.
+
+ Exemple :
+ ![alt text](image-9.png)
 
 
 
