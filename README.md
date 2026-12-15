@@ -215,7 +215,7 @@ Dans le FilmController, j'ai ajouté "addFlash()" (comme post-it) où j'ai écri
 
 
 ### 11. Les relation
-* 11. 1Ajouter la section "Commentaires"
+* 11.1  Ajouter la section "Commentaires"
 
 * Au début, j'ai créé l'entité "Commentaires.php", avec la commande "php bin/console make:entity Commentaire", et j'ai ajouté la relation "film" (ManyToOne).
 
@@ -232,6 +232,7 @@ Dans le FilmController, j'ai ajouté "addFlash()" (comme post-it) où j'ai écri
 * Création le CRUD de "Critique" 
 - Dans le navigateur j'ai ouvert /critique, puis j'ai créé une critique avec un texte :
 
+Exemple : 
 ![alt text](image.png)
 - j'ai modifié la critique
 - j'ai supprimé la critique
@@ -249,11 +250,79 @@ L'utilisateur ne doit pas la choisir ni la modifié.
 
 * Dans templates/home/base/html.twig j'ai ajouté un lien "Critiques" dans le meniu.
 
-10.2 Relier les critiques aux films
+11.2 Relier les critiques aux films
 
 * Dans "Critique.php" j'ai ajouté :
-- le type "relation pour un film
-- 
+- la relation entre "Critique" et "Film" avec la commande "make:entity Critique"
+
+* Dans "Critique.php", la propriété film a été ajoutée (ManyToOne, inversedBy: 'critiques', nullable: false) avec getFilm() et setFilm()
+
+* Dans "Film.php", la propriété critiques (OneToMany, mappedBy: 'film') a été ajoutée, initialisée dans le constructeur, avec getCritiques(), addCritique() et removeCritique()
+
+* J'ai géré la migration
+
+* Dans phpMyAdmin la table "critique" contient bien la nouvelle colonne "film_id" (INT, non nulle), liée à "film.id" par une clé étrangère.
+
+
+11.3 Le film dans le formulaire et la liste
+* J'ai ajouté dans "Critique type" le champ film sous forme de liste déroulante avec "EntityType" qui affiche les titres des films avec "choice_label" avec la premiére option "Choisir un film"
+
+* J'ai créé trois critiques sur deux films différentes :
+
+Exemple :
+![alt text](image-1.png)
+
+* J'ai ajouté dans "templates/critique/index.html.twig" une colonne "Film" qui affiche le titre du film et renvoie vers sa fiche
+
+* Dans "templates/critique/show.index.html" j'ai ajouté un paragraphe qui affiche le titre du film et l'année lié à la critique.
+
+Exemple : 
+![alt text](image-3.png)
+
+* CSS
+- j'ai ajouté un espace entre les colonnes du tableau dans "templates/critique/index.html.twig" avec une règle CSS ("padding: 4px 12px;" sur "table td, table th"), pour que la date, le titre du film et les "Actions" ne soient plus collés.
+
+Exemple : 
+![alt text](image-2.png)
+
+11.4 Les critiques sur la fiche d’un film
+
+* Dans "templates/film/show.html.twig" :
+- pour chaque film j'ai ajouté les nombre des critiques (si existe) avec l'auteur, la note, la date et le texte.
+
+Exemple : 
+![alt text](image-4.png)
+
+- si la critique n'existe pas, un message "Pas encore de critique" s'affiche.
+
+Exemple : 
+![alt text](image-5.png)
+
+
+* Dans "Film.php" j'ai ajouté la méthode "getMoyenneCritiques(): ?float" : 
+- qui affiche la moyenne des notes des critiques (si existe), et si il n'y a pas des critiques qui s'afiche O.
+
+Exemple :
+ ![alt text](image-6.png)
+
+- s'il n'y a pas des critiques la méthode renvoie "null", qui s'affiche 0.
+
+Exemple :
+![alt text](image-7.png)
+
+* Dans "templates/film/show.html.twig" j'affiche la moyenne des critiques avec "{{ film.moyenneCritiques|number_format(1, ',') }}" arrondié à une décimale
+
+* Dans "templates/film/show.html.twig", j'ai ajouté un lien "Écrire une critique" qui apparaît sur la fiche de chaque film et renvoie vers le formulaire pour creer une nouvelle critique.
+
+Exemple : 
+![alt text](image-8.png)
+
+
+
+
+
+
+
 
 
 

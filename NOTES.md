@@ -19,8 +19,25 @@ Exercise 2 - Générer le CRUD
 
 
 Exercise 3
+3.1 Pourquoi est-ce nécessaire de vider la table "critique" dans phpMyAdmin ?
 
-Pourquoi est-ce nécessaire de vider la table "critique" dans phpMyAdmin ?
 - c'est necessaire parce que on doit relier les critiques a chaque film
 
+
+Exercise 6 - Supprimer un film critiqué
+6.1 Supprimez un film qui a des critiques. Que se passe-t-il ? Copiez le message d’erreur dans
+NOTES.md et expliquez-le en une phrase.
+
+-J'ai voulu supprimer un film qui a une critique, mais une message d'erreur apparaît, voir ci-dessous :
+
+" An exception occurred while executing a query: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`cineclub`.`critique`, CONSTRAINT `FK_1F950324567F5183` FOREIGN KEY (`film_id`) REFERENCES `film` (`id`))".
+
+* Ce message d'erreur apparaît parce qu'on ne peut pas supprimer un film qui a des critiques. Dans phpMyAdmin, dans la table "critique", la colonne "film_id" est une clé étrangère obligatoire.
+
+6.3 Dans NOTES.md : pourquoi CASCADE ici, alors qu’on choisirait plutôt SET NULL pour une soiréedont le film est supprimé ?
+
+* CASCADE signifie que lorque'on supprime un élément on supprime aussi ce qui lui est rattaché.
+
+J'ai utlise "CASCADE" pour la relation "film-critiuque', parce qu'une critique ne peut pas exister sans le film.
+J'ai utlise "SET NULL" pour la relation "film-soirée", parce qu'une soirée peut exister sans film
 
