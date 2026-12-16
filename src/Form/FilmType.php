@@ -37,6 +37,7 @@ class FilmType extends AbstractType
                     'Comédie' => 'Comédie',
                     'Drame' => 'Drame',
                     'Horreur' => 'Horreur',
+                    'Animation' => 'Animation',
                     'Science-Fiction' => 'Science-Fiction',
                 ],
             ])

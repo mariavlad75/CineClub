@@ -23,6 +23,10 @@
 </ul>
 
 
+{% if is_granted('ROLE_USER') %}
+    {# garde ici tes liens Modifier et Supprimer #}
+{% endif %}
+
 {# S'il existe un résumé, on l'affiche.
 Sinon, on écrit "Pas encore de résumé". #}
 {% if film.synopsis %}

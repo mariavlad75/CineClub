@@ -35,6 +35,11 @@
             <a href="{{ path('film_new') }}">+ Ajouter un film</a>
             <a href="{{ path('app_critique_index') }}">Critiques</a>
 
+
+ {% if is_granted('ROLE_USER') %}
+    <a href="{{ path('film_new') }}">+ Ajouter un film</a>
+{% endif %}
+
             {% if app.user %}
     <span>Bonjour {{ app.user.pseudo }}</span>
     <a href="{{ path('app_logout') }}">Déconnexion</a>

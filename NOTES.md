@@ -52,3 +52,26 @@ J'ai utlise "SET NULL" pour la relation "film-soirée", parce qu'une soirée peu
 
 2.1 Le champ "plainPassword" a l’option "'mapped' => false" parce qu’il n’est relié à aucune propriété de l’entité "User".
 Ce champ est affiché dans le formulaire, mais sa valeur ne va pas automatiquement dans "User".
+
+
+3. Connexion et menu
+
+3.6 Ouvrez la barre de debug quand vous êtes connecté, puis l’onglet Security du profiler : quels
+rôles avez-vous ?
+
+* Le rôle est "ROLE_USER".
+
+
+4. Protéger CinéClub
+4.6 Testez avec trois profils et notez les résultats dans NOTES.md : visiteur non connecté,
+membre, admin. Pour chacun, essayez d’ouvrir à la main l’URL d’ajout et celle de suppression
+d’un film.
+
+* Avec visiteur non connecté :
+- je n'ai pas réussi à ouvrir les URL pour ajouter ou supprimer un film, pour cela je dois me connecter
+
+* Avec l'admin :
+- j'ai réussi à ouvrir l'URL d'ajout et celle de suppression
+
+* Avec membre
+- j'ai réussi à ouvrir l'URL d'ajout et celle de suppression

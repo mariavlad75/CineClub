@@ -28,7 +28,9 @@ class AppFixtures extends Fixture
         ['id' => 9, 'titre' => 'Amélie Poulain', 'annee' => 2001, 'realisateur' => 'Jean-Pierre Jeunet', 'genre' => 'comédie', 'note' => 8],
         ['id' => 10, 'titre' => 'Inception', 'annee' => 2010, 'realisateur' => 'Christopher Nolan', 'genre' => 'science-fiction', 'note' => 9],
         ['id' => 11, 'titre' => 'Titanic', 'annee' => 1997, 'realisateur' => 'James Cameron', 'genre' => 'drame', 'note' => 8, 'synopsis' => 'Une romance tragique à bord du célèbre bateau connu pour son naufrage.', 'duree' => 194],
-        ['id' => 12, 'titre' => 'Les Évadés', 'annee' => 1994, 'realisateur' => 'Frank Darabont', 'genre' => 'drame', 'note' => 9, 'duree' => 169]
+        ['id' => 12, 'titre' => 'Les Évadés', 'annee' => 1994, 'realisateur' => 'Frank Darabont', 'genre' => 'drame', 'note' => 9, 'duree' => 169],
+        ['id' => 13, 'titre' => 'Helene', 'annee' => 1995, 'realisateur' => 'Frank Darabont', 'genre' => 'drame', 'note' => 9, 'duree' => 168],
+        ['id' => 14, 'titre' => 'Matrix', 'annee' => 1994, 'realisateur' => 'Frank Darabont', 'genre' => 'drame', 'note' => 9, 'duree' => 166]
     ];
  
     

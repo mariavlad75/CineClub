@@ -12,6 +12,7 @@ use App\Form\FilmType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use App\Repository\FilmRepository;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 // Ce controller est dedié à la gestion des films. 
 // Il contient toutes les routes et actions pour afficher, créer, modifier et supprimer des films.
@@ -30,6 +31,7 @@ final class FilmController extends AbstractController
 
     // Formulaire pour créer un nouveau film et l'ajouter dans la base de données.
     #[Route('/films/nouveau', name: 'film_new')]
+    #[IsGranted('ROLE_USER')]
     public function new(Request $request, EntityManagerInterface $em): Response
 {
     // Création d'un film vide
@@ -147,6 +149,7 @@ public function edit(int $id, Request $request, FilmRepository $repository, Enti
 
     // Supprimer un film existant dans la base.
    #[Route('/films/{id}/supprimer', name: 'film_delete')]
+   #[IsGranted('ROLE_USER')]
    public function delete(Film $film, Request $request, EntityManagerInterface $em): RedirectResponse
    {
     $em->remove($film);
