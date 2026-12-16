@@ -41,3 +41,14 @@ NOTES.md et expliquez-le en une phrase.
 J'ai utlise "CASCADE" pour la relation "film-critiuque', parce qu'une critique ne peut pas exister sans le film.
 J'ai utlise "SET NULL" pour la relation "film-soirée", parce qu'une soirée peut exister sans film
 
+
+
+
+
+
+### Symfony · Inscription, connexion et droits
+
+2.  L’inscription
+
+2.1 Le champ "plainPassword" a l’option "'mapped' => false" parce qu’il n’est relié à aucune propriété de l’entité "User".
+Ce champ est affiché dans le formulaire, mais sa valeur ne va pas automatiquement dans "User".
