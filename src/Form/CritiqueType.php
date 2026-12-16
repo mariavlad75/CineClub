@@ -14,7 +14,6 @@ class CritiqueType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('auteur')
             ->add('note')
             ->add('texte')
             ->add('film', EntityType::class, [
