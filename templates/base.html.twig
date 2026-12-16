@@ -34,6 +34,14 @@
             <a href="{{ path('film_hasard') }}">Un film au hasard</a>
             <a href="{{ path('film_new') }}">+ Ajouter un film</a>
             <a href="{{ path('app_critique_index') }}">Critiques</a>
+
+            {% if app.user %}
+    <span>Bonjour {{ app.user.pseudo }}</span>
+    <a href="{{ path('app_logout') }}">Déconnexion</a>
+{% else %}
+    <a href="{{ path('app_login') }}">Connexion</a>
+    <a href="{{ path('app_register') }}">Inscription</a>
+{% endif %}
         </nav>
 
 
