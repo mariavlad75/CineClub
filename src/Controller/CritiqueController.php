@@ -28,7 +28,9 @@ final class CritiqueController extends AbstractController
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $critique = new Critique();
-        $critique->setAuteur($this->getUser()->getPseudo());
+        /** @var \App\Entity\User $user */
+        $user = $this->getUser();
+        $critique->setAuteur($user->getPseudo());
         $form = $this->createForm(CritiqueType::class, $critique);
         $form->handleRequest($request);
 

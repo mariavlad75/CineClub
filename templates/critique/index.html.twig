@@ -3,12 +3,12 @@
 {% block title %}Liste des critiques{% endblock %}
 
 {% block body %}
-
 <style>
     table td, table th {
         padding: 4px 12px;
     }
 </style>
+
     <h1>Liste des critiques</h1>
 
     <table class="table">
@@ -18,44 +18,38 @@
                 <th>Auteur</th>
                 <th>Note</th>
                 <th>Texte</th>
-                <th>Crée le</th>
+                <th>Créée le</th>
                 <th>Film</th>
                 <th>Actions</th>
-                
             </tr>
         </thead>
         <tbody>
         {% for critique in critiques %}
-           <tr>
-    <td>{{ critique.id }}</td>
-    <td>{{ critique.auteur }}</td>
-    <td>{{ critique.note }}</td>
-    <td>{{ critique.texte }}</td>
-    <td>{{ critique.creeLe ? critique.creeLe|date('Y-m-d H:i:s') : '' }}</td>
-    <td>
-    
-        <a href="{{ path('film_show', {'id': critique.film.id}) }}">{{ critique.film.titre }}</a>
-    </td>
-    <td>
-        <a href="{{ path('app_critique_show', {'id': critique.id}) }}">Afficher</a>
-    </td>
-</tr>
+            <tr>
+                <td>{{ critique.id }}</td>
+                <td>{{ critique.auteur }}</td>
+                <td>{{ critique.note }}</td>
+                <td>{{ critique.texte }}</td>
+                <td>{{ critique.creeLe ? critique.creeLe|date('d/m/Y') : '' }}</td>
+                <td>
+                    <a href="{{ path('film_show', {'id': critique.film.id}) }}">{{ critique.film.titre }}</a>
+                </td>
+                <td>
+                    <a href="{{ path('app_critique_show', {'id': critique.id}) }}">Afficher</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_critique_edit', {'id': critique.id}) }}">Modifier</a>
+                    {% endif %}
+                </td>
+            </tr>
         {% else %}
             <tr>
-                <td colspan="6">Aucune critique</td>
+                <td colspan="7">Aucune critique</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-
-    {% if is_granted('ROLE_ADMIN') %}
-    <a href="{{ path('app_critique_edit', {'id': critique.id}) }}">Modifier</a>
-{% endif %}
-
-{% if is_granted('ROLE_USER') %}
-    <a href="{{ path('app_critique_new') }}">Nouvelle critique</a>
-{% endif %}
-
-
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('app_critique_new') }}">Nouvelle critique</a>
+    {% endif %}
 {% endblock %}
