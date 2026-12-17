@@ -3,7 +3,9 @@
 ## 1. Présentation
 
 CineClub est une application web réalisée avec Symfony pour gérer les films d'un club de cinéma et les soirées de projection.
+
 On peut consulte les films, les soirées et les critiques.
+
 Les membres qui ont un compte peuvent ajouter des films et écrire des critiques.
 
 ## 2. Prérequis
@@ -47,10 +49,13 @@ Cette ligne indique à Symfony comment se connecter à ma base MySQL cineclub : 
 Pour essayer mon site, dans les fixtures j'ai créé trois comptes.
 
 Email : admin@cineclub.fr      Mot de passe : admin123      Rôle : Administrateur
+
 Email : maria@cineclub.fr      Mot de passe : membre123     Rôle : Membre
+
 Email : karim@cineclub.fr      Mot de passe : membre123     Rôle : Membre
 
 Avec le compte administrateur, je peux supprimer un film ou modifier une critique. 
+
 Avec les deux comptes membre (Maria et Karim), c'est possible f'ajouter un film et écrire une critique, mais pas supprimer un film.
 
 ## 5. Fonctionnalités
