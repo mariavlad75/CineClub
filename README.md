@@ -3,7 +3,8 @@
 ## 1. Présentation
 
 CineClub est une application web réalisée avec Symfony pour gérer les films d'un club de cinéma et les soirées de projection.
-Les membres qui ont déjà un compte peuvent ajouter des films et écrire des critiques.
+On peut consulte les films, les soirées et les critiques.
+Les membres qui ont un compte peuvent ajouter des films et écrire des critiques.
 
 ## 2. Prérequis
 
@@ -13,58 +14,33 @@ Les membres qui ont déjà un compte peuvent ajouter des films et écrire des cr
 - Symfony CLI
 - Git
 
-## 3. Instalation. Commandes utlisées
+## 3. Installation
 
-* Créer le projet et lancer le serveur
-- symfony new cineclub --webapp
-- symfony serve -d
+1. Démarrer Laragon(MySQL)
 
-* Vérifier PHP et la configuration
-- where.exe php
-- php -v
-- php --ini
-- php -m | findstr /i mysql
-- $env:Path = "C:\laragon\bin\php\php-8.6.0-Win32-vs18-x64;" + $env:Path
-- php bin/console debug:dotenv
-
-* Contrôleurs, entités et CRUD
-- php bin/console make:controller
-- php bin/console make:controller EvenementController
-- php bin/console make:entity Film
-- php bin/console make:entity Evenement
-- php bin/console make:entity Commentaire
-- php bin/console make:entity Critique
-- php bin/console make:crud Commentaire
-- php bin/console make:crud Critique
-- php bin/console make:user
-
-* Base de données
-- php bin/console doctrine:database:create
-- php bin/console make:migration
-- php bin/console doctrine:migrations:status
-- php bin/console doctrine:migrations:migrate
-
-* Fixtures
-- composer require --dev orm-fixtures
-- composer require --dev fakerphp/faker
-- php bin/console doctrine:fixtures:load
-
-* Git
-- git status
-- git switch -c critiques
-- git switch main
-- git branch
-- git add .
-- git commit -m "message"
-- git pull origin main
-- git merge comptes
-- git push
-- git push --force-with-lease --set-upstream origin main
-
-* Installer le projet depuis GitHub
+2. Dans le terminal, télécharger le projet:
 - git clone https://github.com/mariavlad75/CineClub.git
 - cd CineClub
+
+3. Installer les dépendances:
 - composer install
+
+4. J'ai créé à la racine du projet un fichier '.env.local' avec cette ligne : 
+'DATABASE_URL="mysql://root:@127.0.0.1:3306/cineclub?serverVersion=8.0.30&charset=utf8mb4"' 
+Cette ligne indique à Symfony comment se connecter à ma base MySQL cineclub : avec l'utilisateur root, sans mot de passe.
+
+5. Créer la base de données :
+- php bin/console doctrine:database:create
+
+6. Créer les tables (il faut répondre "yes") :
+- php bin/console doctrine:migrations:migrate
+
+7. Remplir la base de données (il faut répondre "yes") :
+- php bin/console doctrine:fixtures:load
+
+8. Lancer le serveur : 
+- symfony serve
+
 
 ## 4. Comptes de test
 
