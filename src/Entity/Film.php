@@ -19,12 +19,21 @@ class Film
                                                                               
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
-    #[Assert\Length(min: 2, max: 255)]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: 'Au moins {{ limit }} caractères.',
+        
+    )]
     private ?string $titre = null;
 
     #[ORM\Column]
     #[Assert\NotBlank(message: 'L\'année est obligatoire.')]
-    #[Assert\Range(min: 1895, max: 2027)]                                                                                                       
+    #[Assert\Range(
+        min: 1895,
+        max: 2027,
+        notInRangeMessage: "L'année doit être comprise entre {{ min }} et {{ max }}."
+    )]
     private ?int $annee = null;
 
     #[ORM\Column(length: 255)]
@@ -40,13 +49,15 @@ class Film
 
     #[ORM\Column]
     #[Assert\NotBlank(message: 'La note est obligatoire.')]
-    #[Assert\Range(min: 0, max: 10)]
+    #[Assert\Range(min: 0, max: 10, notInRangeMessage: 'La note doit être comprise entre 0 et 10.')]
     private ?int $note = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $synopsis = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\NotBlank]
+     #[Assert\Positive(message: 'La durée doit être positive.')]
     private ?int $duree = null;
 
     /**

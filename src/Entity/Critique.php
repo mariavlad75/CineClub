@@ -20,12 +20,21 @@ class Critique
     private ?string $auteur = null;
 
     #[ORM\Column]
-    #[Assert\Range(min: 0, max: 10)]
-    private ?int $note = null;
+    #[Assert\NotBlank(message: 'La note est obligatoire.')]
+    #[Assert\Range(
+    min: 0,
+    max: 10,
+    notInRangeMessage: 'La note doit être comprise entre 0 et 10.'
+)]
+private ?int $note = null;
 
     #[ORM\Column(type: Types::TEXT)]
-    #[Assert\Length(min: 10)]
-    private ?string $texte = null;
+    #[Assert\NotBlank(message: 'Le texte de la critique est obligatoire.')]
+    #[Assert\Length(
+    min: 10,
+    minMessage: 'La critique doit contenir au moins {{ limit }} caractères.'
+)]
+private ?string $texte = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $creeLe = null;
