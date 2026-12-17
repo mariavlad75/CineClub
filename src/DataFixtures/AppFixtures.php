@@ -7,9 +7,16 @@ use App\Entity\Film;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use App\Entity\Critique;
+use App\Entity\User;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(
+        private UserPasswordHasherInterface $hasher
+    ) {
+    }
+
     // Ajouter les soirées dans la methode loud():
     public function load(ObjectManager $manager): void
     {
@@ -28,9 +35,8 @@ class AppFixtures extends Fixture
         ['id' => 9, 'titre' => 'Amélie Poulain', 'annee' => 2001, 'realisateur' => 'Jean-Pierre Jeunet', 'genre' => 'comédie', 'note' => 8],
         ['id' => 10, 'titre' => 'Inception', 'annee' => 2010, 'realisateur' => 'Christopher Nolan', 'genre' => 'science-fiction', 'note' => 9],
         ['id' => 11, 'titre' => 'Titanic', 'annee' => 1997, 'realisateur' => 'James Cameron', 'genre' => 'drame', 'note' => 8, 'synopsis' => 'Une romance tragique à bord du célèbre bateau connu pour son naufrage.', 'duree' => 194],
-        ['id' => 12, 'titre' => 'Les Évadés', 'annee' => 1994, 'realisateur' => 'Frank Darabont', 'genre' => 'drame', 'note' => 9, 'duree' => 169],
-        ['id' => 13, 'titre' => 'Helene', 'annee' => 1995, 'realisateur' => 'Frank Darabont', 'genre' => 'drame', 'note' => 9, 'duree' => 168],
-        ['id' => 14, 'titre' => 'Matrix', 'annee' => 1994, 'realisateur' => 'Frank Darabont', 'genre' => 'drame', 'note' => 9, 'duree' => 166]
+        ['id' => 12, 'titre' => 'Les Évadés', 'annee' => 1994, 'realisateur' => 'Frank Darabont', 'genre' => 'drame', 'note' => 9, 'duree' => 169]
+        
     ];
  
     
@@ -84,6 +90,8 @@ $critiques = [
     ['film' => 'Inception', 'auteur' => 'David', 'note' => 10, 'texte' => 'Un film captivant'],
     ['film' => 'Interstellar', 'auteur' => 'Emma',  'note' => 8,  'texte' => 'Une belle aventure dans l\'espace.'],
     ['film' => 'Interstellar', 'auteur' => 'Farid', 'note' => 5,  'texte' => 'Trop compliqué pour moi'],
+    ['film' => 'Parasite', 'auteur' => 'Karim', 'note' => 9, 'texte' => 'Un très bon film.'],
+    ['film' => 'La Haine', 'auteur' => 'Maria',   'note' => 8, 'texte' => 'J\'ai bien aimé.'],
 ];
 
 foreach ($critiques as $data) {
@@ -93,6 +101,22 @@ foreach ($critiques as $data) {
     $critique->setTexte($data['texte']);
     $critique->setFilm($filmsCrees[$data['film']]);
     $manager->persist($critique);
+}
+
+// Création des comptes
+$comptes = [
+    ['email' => 'admin@cineclub.fr', 'pseudo' => 'Admin', 'roles' => ['ROLE_ADMIN'], 'motDePasse' => 'admin123'],
+    ['email' => 'maria@cineclub.fr', 'pseudo' => 'Maria', 'roles' => [], 'motDePasse' => 'membre123'],
+    ['email' => 'karim@cineclub.fr',   'pseudo' => 'Karim',   'roles' => [], 'motDePasse' => 'membre123'],
+];
+
+foreach ($comptes as $data) {
+    $user = new User();
+    $user->setEmail($data['email']);
+    $user->setPseudo($data['pseudo']);
+    $user->setRoles($data['roles']);
+    $user->setPassword($this->hasher->hashPassword($user, $data['motDePasse']));
+    $manager->persist($user);
 }
 
 $manager->flush();
