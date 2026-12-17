@@ -74,4 +74,5 @@ d’un film.
 - j'ai réussi à ouvrir l'URL d'ajout et celle de suppression
 
 * Avec membre
-- j'ai réussi à ouvrir l'URL d'ajout et celle de suppression
+- j'ai réussi à ouvrir l'URL d'ajout 
+- URL de suppresion d'un film j'ai eu l'erreur 403 avec le message : "Access Denied. The user doesn't have ROLE_ADMIN"

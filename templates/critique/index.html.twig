@@ -38,7 +38,6 @@
     </td>
     <td>
         <a href="{{ path('app_critique_show', {'id': critique.id}) }}">Afficher</a>
-        <a href="{{ path('app_critique_edit', {'id': critique.id}) }}">Modifier</a>
     </td>
 </tr>
         {% else %}
@@ -49,5 +48,14 @@
         </tbody>
     </table>
 
+
+    {% if is_granted('ROLE_ADMIN') %}
+    <a href="{{ path('app_critique_edit', {'id': critique.id}) }}">Modifier</a>
+{% endif %}
+
+{% if is_granted('ROLE_USER') %}
     <a href="{{ path('app_critique_new') }}">Nouvelle critique</a>
+{% endif %}
+
+
 {% endblock %}

@@ -23,8 +23,12 @@
 </ul>
 
 
+{% if is_granted('ROLE_ADMIN') %}
+    <a href="{{ path('film_delete', {id: film.id}) }}" onclick="return confirm('Supprimer ce film ?');">Supprimer</a>
+{% endif %}
+
 {% if is_granted('ROLE_USER') %}
-    {# garde ici tes liens Modifier et Supprimer #}
+    <a href="{{ path('app_critique_new') }}">Écrire une critique</a>
 {% endif %}
 
 {# S'il existe un résumé, on l'affiche.
@@ -88,6 +92,8 @@ Sinon, on écrit "Pas encore de résumé". #}
  <p>Moyenne des critiques : {{ film.moyenneCritiques|number_format(1, ',') }}</p>
  
 <a href="{{ path('app_critique_new') }}">Écrire une critique</a>
+
+
 
 
 {% endblock %}

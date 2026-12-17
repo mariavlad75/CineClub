@@ -117,6 +117,7 @@ final class FilmController extends AbstractController
 
     // Editer un film existent dans la base. 
     #[Route('/films/{id}/edit', name: 'film_edit')]
+    #[IsGranted('ROLE_USER')]
 public function edit(int $id, Request $request, FilmRepository $repository, EntityManagerInterface $em) : Response
 {
     $film = $repository->find($id);
@@ -149,7 +150,7 @@ public function edit(int $id, Request $request, FilmRepository $repository, Enti
 
     // Supprimer un film existant dans la base.
    #[Route('/films/{id}/supprimer', name: 'film_delete')]
-   #[IsGranted('ROLE_USER')]
+   #[IsGranted('ROLE_ADMIN')]
    public function delete(Film $film, Request $request, EntityManagerInterface $em): RedirectResponse
    {
     $em->remove($film);
