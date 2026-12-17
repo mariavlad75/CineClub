@@ -40,4 +40,17 @@
 {% else %}
     <p>Aucune soirée à venir pour le moment.</p>
 {% endif %}
+
+<h2>Les 3 dernières critiques</h2>
+
+{% for critique in dernieresCritiques %}
+    <p>{{ critique.texte }}</p>
+{% else %}
+    <p>Aucune critique disponible.</p>
+{% endfor %}
+
+{% if not app.user %}
+    <a href="{{ path('app_register') }}">Rejoindre le club</a>
+{% endif %}
+
 {% endblock %}
